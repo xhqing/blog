@@ -7,8 +7,10 @@ CI 里跑（`.github/workflows/validate.yml`），本地也能直接跑：
 检查项：
 1. `deploy.py` 与 `scripts/*.py` 能被 Python 解析；
 2. 每篇文章首行是「创建于 YYYY-MM-DD」，且没有一级标题（docsify 侧边栏只认到二级）；
-3. 每篇文章都出现在 `docs/_sidebar.md` 里，侧边栏的每个链接都指向真实文件；
-4. 站点必备文件在位（`docs/index.html`、`docs/.nojekyll`）。
+3. 每篇文章都出现在 `docs/_sidebar.md` 里；
+4. **链接可点**：文章文件名与 `_sidebar.md` / `docs/README.md` 里的链接目标不含空格等会断解析的字符，
+   且每个目标都能在磁盘上找到（2026-12-09 加：空格文件名会让侧边栏链接退化成文字）；
+5. 站点必备文件在位（`docs/index.html`、`docs/.nojekyll`）。
 
 刻意不检查「文章写完了没有」——博客是发布草稿的地方，正式与否由内容自己说明。
 """
@@ -39,6 +41,7 @@ def main() -> int:
         import deploy  # noqa: PLC0415 - 依赖运行时路径，放这里导入
 
         problems.extend(deploy.collect_problems())
+        problems.extend(deploy.link_problems())
     else:
         problems.append("docs/_sidebar.md: 缺失，无法检查文章是否入侧边栏")
 

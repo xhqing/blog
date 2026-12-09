@@ -27,6 +27,13 @@ DOCS = Path("docs")
 POSTS = DOCS / "post"
 DATE_RE = re.compile(r"^创建于 \d{4}-\d{2}-\d{2}(<br>)?$")
 ORDER_RE = re.compile(r"<!-- order: (\d+) -->")
+LINK_RE = re.compile(r"\]\(([^)]+)\)")
+NAV_FILES = ("_sidebar.md", "README.md")
+# 链接目标里会断 markdown 解析（或被浏览器误解）的字符。
+# 2026-12-09 踩过的坑：文件名带空格时，侧边栏写成 `](post/a b.md)`，marked 解析不出链接，
+# 整行退化成文字、点不动。所以文件名与链接目标一律不允许出现这些字符，而不是生成时再编码——
+# 不编码就不依赖 docsify 对 %20 的处理，链接能不能点只取决于一个能写进测试的约束。
+UNSAFE_IN_LINK = re.compile(r"[\s()<>\"'`%#?\[\]{}|\\^]")
 
 # 固定页面：不属于任何文章分类、但要出现在侧边栏与首页的页面。
 # 结构：分组名 → （链接文字, docs 下的相对路径）。加页面时在这里登记一行即可。
@@ -103,6 +110,39 @@ def fix_math_macros(text: str) -> str:
     return text.replace("\\tr", "\\operatorname{tr}")
 
 
+def is_link_safe(name: str) -> bool:
+    """文件名 / 链接目标能不能直接写进 markdown 链接而不需要编码。"""
+    return not UNSAFE_IN_LINK.search(name)
+
+
+def link_problems() -> list[str]:
+    """生成物体检：文章文件名与导航链接都得是「链接安全」的，且每个链接都落到真实文件。
+
+    这份检查同时被 validate.py（CI）与 deploy.py 的生成流程调用——生成完发现问题就非零退出，
+    不让带病导航推到线上。
+    """
+    problems: list[str] = []
+    for post in POSTS.rglob("*.md"):
+        if not is_link_safe(post.name):
+            problems.append(
+                f"{post.relative_to(DOCS).as_posix()}: 文件名里有会断链接的字符（空格 / 括号 / % 等），"
+                "侧边栏会退化成文字；把文件名里的空格去掉或换成 -"
+            )
+    for nav in NAV_FILES:
+        path = DOCS / nav
+        if not path.exists():
+            problems.append(f"docs/{nav}: 缺失")
+            continue
+        for target in LINK_RE.findall(path.read_text(encoding="utf-8")):
+            if target.startswith(("http://", "https://", "mailto:", "#")):
+                continue
+            if not is_link_safe(target):
+                problems.append(f"docs/{nav}: 链接目标含空格等会断解析的字符，点不动：{target}")
+            elif not (DOCS / target).exists():
+                problems.append(f"docs/{nav}: 链接目标在磁盘上不存在：{target}")
+    return problems
+
+
 def collect_problems() -> list[str]:
     """检查文章格式：一级标题、首行日期、是否进了侧边栏。"""
     problems: list[str] = []
@@ -119,9 +159,6 @@ def collect_problems() -> list[str]:
                 break
         if rel not in sidebar:
             problems.append(f"{rel}: 没有出现在 docs/_sidebar.md 里（跑一次 python3 deploy.py）")
-    for link in re.findall(r"\]\((post/[^)]+)\)", sidebar):
-        if not (DOCS / link).exists():
-            problems.append(f"docs/_sidebar.md: 链接指向不存在的文件 {link}")
     for _, pages in FIXED_PAGES:
         for _, path in pages:
             if not (DOCS / path).exists():
@@ -131,7 +168,7 @@ def collect_problems() -> list[str]:
 
 def build(check_only: bool = False) -> int:
     if check_only:
-        problems = collect_problems()
+        problems = collect_problems() + link_problems()
         for p in problems:
             print(f"✗ {p}")
         print(f"\n检查完成：{len(problems)} 个问题")
@@ -152,6 +189,15 @@ def build(check_only: bool = False) -> int:
             changed.append(f"docs/{name}")
 
     print(f"构建完成：更新 {len(changed)} 个文件" + (f"（{', '.join(changed)}）" if changed else ""))
+
+    # 生成完立刻体检：链接目标不合法 / 指向不存在的文件时非零退出，
+    # 别让带病导航推上线（2026-12-09 空格文件名导致侧边栏链接点不动就是这么漏出去的）。
+    problems = collect_problems() + link_problems()
+    for p in problems:
+        print(f"✗ {p}")
+    if problems:
+        print(f"\n构建后体检发现 {len(problems)} 个问题，导航可能点不动，修完再提交")
+        return 1
     return 0
 
 
