@@ -1,35 +1,31 @@
-name: sync articles
+name: sync articles (dry-run)
 
-# 把 social-agent（Gatsby 的项目）里 docs/articles/ 的文章同步进本博客。
+# 把 social-agent（Gatsby 的项目）里 docs/articles/ 的稿子同步进本博客。
 #
 # 2026-11-13 用户立规：没有用户当轮明确同意，不能往博客发布任何文章；未完成的文章不发。
-# 因此去掉定时触发，只保留 workflow_dispatch，并要求触发时显式确认用户已同意。
-# 同步脚本只发 `scripts/sync_articles.py` 里 `PUBLISHED` 白名单登记的稿子（2026-12-09 起），
-# 且只碰带 <!-- source: … --> 标记的文件，不碰手写文章。白名单外的一律跳过，
-# 所以触发一次不会把底稿区里没批准的稿子顺手发出去。
+# 2026-12-09 改：main 上了强保护（PR 必过 + required check「validate」+ 禁直推，且对管理员同样生效）。
+#   本 workflow 用 GITHUB_TOKEN 直推 main 会被 GH006 拒绝；GITHUB_TOKEN 建的 PR 又不会触发 validate
+#   （GitHub 防递归），自动合并永远等不到那个 check。所以这里只做预演：按白名单算出要写哪几篇、
+#   要删哪几篇，不改仓库、不发布。
 #
-# 直接推 main 不走 PR 的原因：用 GITHUB_TOKEN 建的 PR 不会触发别的 workflow
-# （GitHub 防递归），required check 永远不出现、自动合并会死等。所以把门禁放在
-# 「推送前跑 validate」。
+# 真要发布（仍需用户当轮明确同意）：
+#   python3 scripts/sync_articles.py --source ~/Developer/social-agent
+#   python3 scripts/validate.py
+# 然后按普通开发流程分支 → 提交 → push → PR → CI → 合并；合并进 main 即上线（Pages 从 docs/ 发布）。
+# 同步只发 `scripts/sync_articles.py` 里 `PUBLISHED` 白名单登记的稿子，白名单外的一律跳过。
 
 on:
   workflow_dispatch:
-    inputs:
-      user_approved:
-        description: "用户已明确同意本次发布，输入 approved"
-        required: true
-        type: string
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: sync-articles
   cancel-in-progress: true
 
 jobs:
-  sync:
-    if: ${{ inputs.user_approved == 'approved' }}
+  plan:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -38,21 +34,8 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: 同步文章
-        run: python3 scripts/sync_articles.py
+      - name: 预演：按白名单算计划
+        run: python3 scripts/sync_articles.py --dry-run
 
-      - name: 推送前自检
+      - name: 仓库自检
         run: python3 scripts/validate.py
-
-      - name: 提交并推送
-        run: |
-          set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet && git diff --cached --quiet; then
-            echo "没有变化，跳过提交"
-            exit 0
-          fi
-          git add -A
-          git commit -m "sync: 同步 social-agent 的文章"
-          git push origin HEAD:main
