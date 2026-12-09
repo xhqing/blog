@@ -4,6 +4,12 @@
 
 ## [未发布]
 
+### 修复（侧边栏与首页目录里这篇点不动：文件名带空格导致链接退化成文字，2026-12-09）
+
+- **为什么**：发布《夏普比率与 t 检验 t 值的关系（一）》时只验了 HTTP 200 与正文存在，没验交互。这篇是 `docs/post` 下唯一文件名带空格的稿件，`deploy.py` 把原始文件名直接写进链接目标 `](post/…/夏普比率与 t 检验 t 值的关系（一）…md)`，marked 遇到空格解析不出链接，侧边栏与首页那一行就退化成裸文本、点不动。同目录其它条目没有空格，所以只有它坏。
+- **改了什么**：① `deploy.py` 新增 `UNSAFE_IN_LINK` / `is_link_safe()` / `link_problems()`——检查所有文章文件名与 `_sidebar.md`、`docs/README.md` 里的每个站内链接：目标不许含空格、ASCII 括号、`%`、`#`、`?` 等会断解析的字符，且必须能在磁盘上找到；`build()` 写完导航后立刻跑这项体检，有问题非零退出。② `scripts/sync_articles.py` 新增 `safe_name()`，生成文章文件名、配图目录与配图文件名时统一规范化（中文前后的空格直接删、英文词之间折成 `-`、括号等清掉），源头不产出带空格的路径。③ `scripts/validate.py` 显式调用 `deploy.link_problems()`，CI 拦住「链接含空格 / 指向不存在文件」。④ 重新同步这篇文章：文件名变为 `夏普比率与t检验t值的关系（一）…`，正文同步到 quant-agent PR #105 的引用修正（Goodwin 上标 `[2]`、Karlin 锚点双连字符）。
+- **回归风险与验证**：旧文件名带空格的地址会失效（今天刚发、无外部引用），这是唯一影响。`deploy.py --check` 在修复前对现有状态报出 3 条问题、修复后 0 条；`validate.py` 通过（CI 跑同一份检查）。发布后用无头浏览器逐个核验了侧边栏、首页目录与正文 3 处文献上标。
+
 ### 发布（夏普比率与 t 值的关系（一）上线，同步 workflow 改成预演，2026-12-09）
 
 - **为什么**：`social-agent` 的 `docs/articles/` 新增了这篇稿子（social-agent PR #92），要发到博客。触发 `sync-articles` workflow 才发现它已经跑不通——main 从 2026-11-11 起有强保护（PR 必过 + required check「validate」+ 禁直推，管理员同样生效）：Actions bot 用 GITHUB_TOKEN 直推 main 被 GH006 拒；而 GITHUB_TOKEN 建的 PR 不会触发 `validate`（GitHub 防递归），自动合并会死等。README / AGENTS.md 还写着「每 10 分钟自动同步」「不看写完没写完」，与实际状态矛盾。

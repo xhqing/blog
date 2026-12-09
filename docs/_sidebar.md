@@ -16,7 +16,7 @@
    - [基础概念](post/Statistics/基础概念.md)
  - :books: **复利与交易**
    - [交易之魂：量化复利](post/复利与交易/交易之魂：量化复利.md)
-   - [夏普比率与 t 检验 t 值的关系（一）：定义与核心恒等式](post/复利与交易/夏普比率与 t 检验 t 值的关系（一）：定义与核心恒等式.md)
+   - [夏普比率与t检验t值的关系（一）：定义与核心恒等式](post/复利与交易/夏普比率与t检验t值的关系（一）：定义与核心恒等式.md)
  - :books: **数据仓库设计**
    - [Data-Warehose-Data-Hierarchy](post/数据仓库设计/Data-Warehose-Data-Hierarchy.md)
  - :books: **模式识别与机器学习**

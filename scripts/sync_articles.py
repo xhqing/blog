@@ -72,6 +72,23 @@ MARKER_RE = re.compile(r"<!-- source: social-agent/(?P<path>[^ ]+) -->")
 DATE_RE = re.compile(r"^创建于 (?P<date>\d{4}-\d{2}-\d{2})")
 IMG_RE = re.compile(r'(?P<prefix>!\[[^\]]*\]\(|src=")(?P<path>(?!https?://|//)[^")]+)"?')
 BAD_FILENAME = re.compile(r'[\\/:*?"<>|]')
+# 中文字区（含全角标点）：用来决定空格是删掉还是折成 -
+CJK = r"[\u3000-\u303f\u3400-\u4dbf\u4e00-\u9fff\uff00-\uffef]"
+
+
+def safe_name(text: str) -> str:
+    """把标题 / 图片名转成「链接安全」的文件名。
+
+    2026-12-09 的教训：文件名带空格时，博客导航里写成 `](post/a b.md)`，marked 解析不出链接，
+    侧边栏那一行退化成文字、点不动。所以文件名本身就不带空格：中文前后的空格直接删，
+    英文词之间折成 `-`，再清掉括号 / `%` 这类同样会断解析的字符。
+    约束由 `deploy.link_problems()` 与 `scripts/validate.py` 机械检查（CI 跑）。
+    """
+    s = BAD_FILENAME.sub("-", text).strip()
+    s = re.sub(rf"(?<={CJK})\s+", "", s)
+    s = re.sub(rf"\s+(?={CJK})", "", s)
+    s = re.sub(r"\s+", "-", s)
+    return s
 
 
 def run(cmd: list[str], cwd: Path | None = None) -> subprocess.CompletedProcess:
@@ -180,7 +197,7 @@ def copy_images(text: str, src_file: Path, src_root: Path, img_root: Path, link_
         except ValueError:
             print(f"  ! 图片在源仓库之外，跳过：{raw}")
             return m.group(0)
-        target = img_root / candidate.name
+        target = img_root / safe_name(candidate.name)
         if not dry:
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(candidate, target)
@@ -230,7 +247,7 @@ def render(src_file: Path, src_root: Path, category: str, date: str, existing: P
     title = post_title(text)
     if not title:
         raise SystemExit(f"{src_file.name} 没有一级标题（`# …`），无法命名博客文章")
-    slug = src_file.stem
+    slug = safe_name(src_file.stem)
     img_root = POSTS / category / "img" / slug
     body = strong_for_math(drop_title(text, title))
     body = copy_images(body, src_file, src_root, img_root, POSTS / category, dry).strip() + "\n"
@@ -243,7 +260,7 @@ def render(src_file: Path, src_root: Path, category: str, date: str, existing: P
     if src_file.name in ORDER:
         head += f"<!-- order: {ORDER[src_file.name]} -->\n"
     head += "\n"
-    target = POSTS / category / f"{BAD_FILENAME.sub('-', title)}.md"
+    target = POSTS / category / f"{safe_name(title)}.md"
     return head + body, target
 
 
