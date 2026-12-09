@@ -110,6 +110,31 @@ def fix_math_macros(text: str) -> str:
     return text.replace("\\tr", "\\operatorname{tr}")
 
 
+REF_HEADING_RE = re.compile(r"^###\s+\[(\d+)\]\s+.*$", re.M)
+REF_LINK_RE = re.compile(r'<a href="#[^"]*">\[(\d+)\]</a>')
+REF_ID_RE = re.compile(r'<a href="#(ref-\d+)">')
+
+
+def fix_ref_anchors(text: str) -> str:
+    """把参考文献改成带稳定 id 的 `<h3 id="ref-N">`，上标链接指向 `#ref-N`。
+
+    为什么：docsify 自己生成的标题 id 不可预测——实测 `### [1] Sharpe (1994)` 的 id 是
+    `_1-sharpe-1994`（首位数字加了 `_`），`### [3] Karlin & Rubin (1956)` 是
+    `_3-karlin-amp-rubin-1956`（`&` 被当成实体变成 `amp`）。源稿里 `#3-karlin--rubin-1956`
+    这种手写锚点永远对不上，注释里的 `<sup><a href="#…">[N]</a></sup>` 点了不跳。
+
+    这里按「上标里显示的是第几条」建立显式 id，不依赖标题文字：标题改成 HTML heading、
+    链接改成 `#ref-N`，两边必定对得上；以后改标题或作者名字也不会把锚点弄断。
+    只在文章里确实有 `<a href="#…">[N]</a>` 上标时才处理，普通文章零影响。
+    """
+    if not REF_LINK_RE.search(text):
+        return text
+    text = REF_HEADING_RE.sub(
+        lambda m: f'<h3 id="ref-{m.group(1)}">{m.group(0)[4:].strip()}</h3>', text
+    )
+    return REF_LINK_RE.sub(lambda m: f'<a href="#ref-{m.group(1)}">[{m.group(1)}]</a>', text)
+
+
 def is_link_safe(name: str) -> bool:
     """文件名 / 链接目标能不能直接写进 markdown 链接而不需要编码。"""
     return not UNSAFE_IN_LINK.search(name)
@@ -128,6 +153,14 @@ def link_problems() -> list[str]:
                 f"{post.relative_to(DOCS).as_posix()}: 文件名里有会断链接的字符（空格 / 括号 / % 等），"
                 "侧边栏会退化成文字；把文件名里的空格去掉或换成 -"
             )
+        text = post.read_text(encoding="utf-8")
+        ref_ids = set(re.findall(r'id="(ref-\d+)"', text))
+        for ref in set(REF_ID_RE.findall(text)):
+            if ref not in ref_ids:
+                problems.append(
+                    f"{post.relative_to(DOCS).as_posix()}: 上标锚点 #{ref} 找不到对应参考文献（"
+                    f'参考文献标题应改写成 <h3 id="{ref}">）'
+                )
     for nav in NAV_FILES:
         path = DOCS / nav
         if not path.exists():
@@ -177,7 +210,7 @@ def build(check_only: bool = False) -> int:
     changed: list[str] = []
     for _, post in iter_posts():
         original = post.read_text(encoding="utf-8")
-        fixed = fix_first_line(fix_math_macros(original))
+        fixed = fix_first_line(fix_math_macros(fix_ref_anchors(original)))
         if fixed != original:
             post.write_text(fixed, encoding="utf-8")
             changed.append(post.relative_to(DOCS).as_posix())
