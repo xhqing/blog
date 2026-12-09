@@ -4,7 +4,9 @@ name: sync articles
 #
 # 2026-11-13 用户立规：没有用户当轮明确同意，不能往博客发布任何文章；未完成的文章不发。
 # 因此去掉定时触发，只保留 workflow_dispatch，并要求触发时显式确认用户已同意。
-# 同步脚本仍只碰带 <!-- source: … --> 标记的文件，不碰手写文章。
+# 同步脚本只发 `scripts/sync_articles.py` 里 `PUBLISHED` 白名单登记的稿子（2026-12-09 起），
+# 且只碰带 <!-- source: … --> 标记的文件，不碰手写文章。白名单外的一律跳过，
+# 所以触发一次不会把底稿区里没批准的稿子顺手发出去。
 #
 # 直接推 main 不走 PR 的原因：用 GITHUB_TOKEN 建的 PR 不会触发别的 workflow
 # （GitHub 防递归），required check 永远不出现、自动合并会死等。所以把门禁放在

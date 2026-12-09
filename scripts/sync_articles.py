@@ -9,13 +9,14 @@
 - 每篇写一行 `<!-- source: … -->` 标记，用来认领「这篇是同步来的」——标题变了能删掉旧文件，
   源文章删了能一并清理，同时绝不碰手写的旧文章。
 
-发布不区分「写完没写完」：源仓库里有什么就发什么。
+发布有白名单：只有 `PUBLISHED` 里登记过的稿子才会进博客。`docs/articles/` 里没登记的只是稿件，
+同步时直接跳过——手动触发 workflow 不会把没批准的草稿一起发出去。
 
 用法：
     python3 scripts/sync_articles.py                    # 从 GitHub 拉 social-agent 最新提交
     python3 scripts/sync_articles.py --source ~/Developer/social-agent   # 用本地副本（调试）
     python3 scripts/sync_articles.py --dry-run          # 只打印计划，不落盘
-    python3 scripts/sync_articles.py --only compounding-verify.md         # 只同步这一篇（可重复）
+    python3 scripts/sync_articles.py --only sharpe-tstat-1.md            # 只同步这一篇（可重复）
 """
 
 from __future__ import annotations
@@ -35,10 +36,19 @@ POSTS = DOCS / "post"
 SOURCE_REPO = "https://github.com/xhqing/social-agent.git"
 SOURCE_PATH = "docs/articles"          # 源仓库里文章的目录
 DEFAULT_CATEGORY = "方法与实战"
+# 发布白名单：只有列在这里的稿子才会进博客。
+# 为什么要有它：docs/articles/ 是公众号 / 口播稿的底稿区，里面同时存在没定稿、没批准发布的稿子；
+# 全量同步会把它们一起推上线。2026-11-13 的发布红线之后，发布只认用户当轮同意的稿子，
+# 所以把「发哪篇」写成显式清单，触发 workflow 时不可能顺手发出别的。
+PUBLISHED = {
+    "compounding-three-switches.md",
+    "sharpe-tstat-1.md",
+}
 # 分类按源文件名前缀匹配，匹配不上落 DEFAULT_CATEGORY
 CATEGORY_BY_PREFIX = [
     ("compounding-", "复利与交易"),
     ("three-switches-", "复利与交易"),
+    ("sharpe-", "复利与交易"),
 ]
 # 系列文章的阅读顺序（写进文章头部的 order 标记，侧边栏据此排序）
 ORDER = {
@@ -54,6 +64,7 @@ KEYWORDS = {
     "compounding-size.md": "复利, 凯利公式, 仓位管理, 波动率拖累",
     "three-switches-derivation.md": "复利, 数学推导, 凯利公式",
     "compounding-assumptions.md": "相关性, 非正态, 多重比较",
+    "sharpe-tstat-1.md": "夏普比率, t 检验, t 值, 样本量, 统计显著性",
 }
 
 MARKER = "<!-- source: social-agent/{path} -->"
@@ -91,11 +102,14 @@ def fetch_source(explicit: str | None, keep: Path) -> Path:
 
 
 def articles(src: Path) -> list[Path]:
-    """源仓库里要发布的文章：docs/articles/*.md，跳过软链接与隐藏文件。"""
+    """源仓库里要发布的文章：docs/articles/*.md 里在 PUBLISHED 白名单中的那些。"""
     base = src / SOURCE_PATH
     out = []
     for p in sorted(base.glob("*.md")):
         if p.is_symlink() or p.name.startswith("."):
+            continue
+        if p.name not in PUBLISHED:
+            print(f"  · 跳过未登记的稿件：{p.name}")
             continue
         out.append(p)
     return out

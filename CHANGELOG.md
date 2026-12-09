@@ -4,6 +4,13 @@
 
 ## [未发布]
 
+### 变更（同步脚本加发布白名单，只为批准过的稿子放行，2026-12-09）
+
+- **为什么改**：`docs/articles/` 是底稿区，里面 6 篇有 5 篇是 2026-11-13 撤下的未发布稿；而 workflow 触发时跑的是**无参数全量同步**，触发一次就会把那 5 篇一起重新发出去。发布红线要求逐篇获得用户同意，脚本的默认行为就得从「有什么发什么」改成「白名单里才发」。
+- **改了什么**：`scripts/sync_articles.py` 新增 `PUBLISHED` 白名单（当前登记 `compounding-three-switches.md` 与 `sharpe-tstat-1.md`），`articles()` 只返回白名单内的文件，其余打印「跳过未登记的稿件」；`sharpe-` 前缀归入分类「复利与交易」并补关键词；脚本说明与 `.github/workflows/sync-articles.yml` 的注释同步改写。
+- **验证**：`--source <social-agent worktree> --dry-run` 只计划 2 篇（已发布的交易之魂内容无变化）、其余 5 篇被跳过；实跑只新增夏普那篇，`deploy.py` 生成侧边栏与首页，`python3 scripts/validate.py` 通过。
+- **边界**：白名单只决定「哪篇能发」，不决定「这次发不发」——上线仍要人工触发 workflow 并填 `approved`；把某篇从白名单删掉，下次同步会连它在博客里的旧文章一起撤下。新增文章要先在 social-agent 合并稿子，再在本脚本加一行白名单。
+
 ### 变更（AGENTS.md 的会话角色改成 subLeader / Worker 两级，2026-11-25）
 
 - **为什么改**：用户 2026-11-25 把全团队会话角色重新定义成三级（agentLeader / subLeader / Worker），判据是「项目类型 + 当前分支」；本仓库 AGENTS.md 的「## Worker 边界」还写着「以本仓库或其 worktree 为工作目录的会话都是 Worker」，把 blog 主工作区 main 的会话也当成了 Worker，而它实际要能建 worktree、派单、合并自身 PR、发版。
