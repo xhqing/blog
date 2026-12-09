@@ -13,9 +13,11 @@
 ## 内容怎么进来
 
 1. **手写**：直接改 `docs/post/`。首行 `创建于 YYYY-MM-DD<br>`，标题用二级 `##`。
-2. **同步**：`social-agent` 的 `docs/articles/` → 本仓库 `docs/post/`，脚本 `scripts/sync_articles.py`，只碰带 `<!-- source: … -->` 标记的文件，不碰手写文章。
+2. **同步**：`social-agent` 的 `docs/articles/` → 本仓库 `docs/post/`，脚本 `scripts/sync_articles.py`，只发脚本里 `PUBLISHED` 白名单登记的篇目、只碰带 `<!-- source: … -->` 标记的文件，不碰手写文章。
 
-**发布红线（2026-11-13 用户立）**：没有用户当轮明确同意，不能往博客发布任何文章；未完成的文章不发。`.github/workflows/sync-articles.yml` 已去掉定时触发，只保留需显式确认的 `workflow_dispatch`；触发前必须取得用户同意。源仓库 `docs/articles/` 里的文章只是稿件，落盘不等于发布。
+**发布红线（2026-11-13 用户立）**：没有用户当轮明确同意，不能往博客发布任何文章；未完成的文章不发。源仓库 `docs/articles/` 里的文章只是稿件，落盘不等于发布。
+
+**发布流程（2026-12-09 起）**：main 有强保护（PR 必过 + required check `validate` + 禁直推，管理员同样生效），Actions bot 既不能直推、它建的 PR 也不触发 CI，所以 `.github/workflows/sync-articles.yml` 只做 dry-run 预演、不发布。真发布走三步：① `python3 scripts/sync_articles.py --source ~/Developer/social-agent`；② `python3 scripts/validate.py`；③ 分支 → 提交 → PR → CI → 合并，合并进 main 即上线（Pages 从 `docs/` 发布）。新文章先在 `social-agent` 合并稿子，再在 `PUBLISHED` 白名单加一行。
 
 2026-11-11 的旧口径「发布不区分写完没写完」已作废，当日同步过来的 6 篇文章与配图已于 2026-11-13 全部撤下。
 

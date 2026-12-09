@@ -4,6 +4,13 @@
 
 ## [未发布]
 
+### 发布（夏普比率与 t 值的关系（一）上线，同步 workflow 改成预演，2026-12-09）
+
+- **为什么**：`social-agent` 的 `docs/articles/` 新增了这篇稿子（social-agent PR #92），要发到博客。触发 `sync-articles` workflow 才发现它已经跑不通——main 从 2026-11-11 起有强保护（PR 必过 + required check「validate」+ 禁直推，管理员同样生效）：Actions bot 用 GITHUB_TOKEN 直推 main 被 GH006 拒；而 GITHUB_TOKEN 建的 PR 不会触发 `validate`（GitHub 防递归），自动合并会死等。README / AGENTS.md 还写着「每 10 分钟自动同步」「不看写完没写完」，与实际状态矛盾。
+- **改了什么**：① `docs/post/复利与交易/夏普比率与 t 检验 t 值的关系（一）：定义与核心恒等式.md` 由 `scripts/sync_articles.py` 生成（正文与源稿逐字节一致，只加首行日期 / 关键词与同步标记），`docs/_sidebar.md`、`docs/README.md` 跟着重新生成；② `.github/workflows/sync-articles.yml` 改成 dry-run 预演（`workflow_dispatch` 无入参，只跑 `--dry-run` 与 `validate.py`）；③ `AGENTS.md` 补「发布流程」段；④ 双语 README 的「自动同步」改成「按需同步」，写明发布要用户当轮同意。
+- **验证**：本地 `--source ~/Developer/social-agent` 实跑只新增这一篇（其余 5 篇按白名单跳过，已发布的交易之魂内容无变化），`scripts/validate.py` 通过。
+- **边界**：没动 main 保护、没加任何凭证；要恢复全自动同步得配 PAT / GitHub App token 或放开保护，记在 TODO T1。
+
 ### 变更（同步脚本加发布白名单，只为批准过的稿子放行，2026-12-09）
 
 - **为什么改**：`docs/articles/` 是底稿区，里面 6 篇有 5 篇是 2026-11-13 撤下的未发布稿；而 workflow 触发时跑的是**无参数全量同步**，触发一次就会把那 5 篇一起重新发出去。发布红线要求逐篇获得用户同意，脚本的默认行为就得从「有什么发什么」改成「白名单里才发」。

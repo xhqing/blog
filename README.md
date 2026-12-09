@@ -17,9 +17,9 @@ Personal blog "藏经阁" built with [docsify](https://docsify.js.org/), publish
 Two sources:
 
 - **Written by hand**: drop a Markdown file into `docs/post/<category>/`. The first line should read `创建于 YYYY-MM-DD<br>`, and the title uses a second-level `##` heading.
-- **Synced automatically**: articles living in the `docs/articles/` folder of the `social-agent` project are pulled in every ten minutes by `.github/workflows/sync-articles.yml` (manual runs are also supported) and written into category folders such as `docs/post/复利与交易/`. It only commits when something actually changed, and runs the repo self-check before pushing.
+- **Synced on demand**: drafts live in the `docs/articles/` folder of the `social-agent` project. `scripts/sync_articles.py` copies the ones listed in that script's `PUBLISHED` whitelist into category folders such as `docs/post/复利与交易/` and regenerates the sidebar. Nothing is pulled automatically: publishing is a manual step (branch → PR → CI → merge).
 
-**A post does not need to be finished to be published** — whatever state the source repo is in is what the blog shows.
+**A post goes live only with explicit approval** — the user has to agree to that specific article in the current round. Drafts in the source repo stay drafts.
 
 The sync only touches its own output: each synced post carries a `<!-- source: … -->` marker, so deleting or renaming a source article removes or moves the matching post, while hand-written posts are never touched.
 
