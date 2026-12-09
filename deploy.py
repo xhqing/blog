@@ -28,6 +28,7 @@ POSTS = DOCS / "post"
 DATE_RE = re.compile(r"^创建于 \d{4}-\d{2}-\d{2}(<br>)?$")
 ORDER_RE = re.compile(r"<!-- order: (\d+) -->")
 LINK_RE = re.compile(r"\]\(([^)]+)\)")
+NAV_LINE_RE = re.compile(r"\s*- \[[^\[\]\\]*\]\([^)]+\)\s*")
 NAV_FILES = ("_sidebar.md", "README.md")
 # 链接目标里会断 markdown 解析（或被浏览器误解）的字符。
 # 2026-12-09 踩过的坑：文件名带空格时，侧边栏写成 `](post/a b.md)`，marked 解析不出链接，
@@ -42,13 +43,22 @@ FIXED_PAGES: tuple[tuple[str, tuple[tuple[str, str], ...]], ...] = (
 )
 
 
-def post_title(path: Path) -> str:
-    """侧边栏显示的文章名：用文件名（不带 .md）。
+TITLE_MARK_RE = re.compile(r"<!-- title: (.*?) -->")
 
-    为什么不读正文里的第一个 `## `？旧文章里第一个二级标题经常是小节名
-    （如「## 导读」），拿它当标题会把侧边栏写成小节名。旧版 deploy.py 也是用
-    文件名，同步脚本又按标题命名文件，两边口径一致。
+
+def post_title(path: Path) -> str:
+    """侧边栏显示的文章名：优先取同步时记下的正文标题，取不到退回文件名。
+
+    为什么不直接读正文？同步过来的文章一级标题已被剥掉（博客页面自己显示标题），
+    所以标题得由 `sync_articles.py` 写成 `<!-- title: … -->` 标记带进来。
+
+    为什么不用文件名？文件名为了「链接安全」把空格去掉了（见 `link_problems`），
+    而中文里「夏普比率与 t 检验 t 值的关系」带空格才对——去掉空格是中英混排版面的退化。
+    显示标题求可读、文件名求安全，两件事分开。手写文章没有标记，继续用文件名，行为不变。
     """
+    m = TITLE_MARK_RE.search(path.read_text(encoding="utf-8")[:600])
+    if m and m.group(1).strip():
+        return m.group(1).strip()
     return path.stem
 
 
@@ -153,6 +163,15 @@ def link_problems() -> list[str]:
                 f"{post.relative_to(DOCS).as_posix()}: 文件名里有会断链接的字符（空格 / 括号 / % 等），"
                 "侧边栏会退化成文字；把文件名里的空格去掉或换成 -"
             )
+        # 显示标题也要能写进链接文本：方括号会提前闭合 `[文字]`，反斜杠是转义符。
+        # 空格、全角括号、中文都允许（显示文本本来就该可读）。
+        title = post_title(post)
+        bad = [c for c in "[]\\" if c in title]
+        if bad:
+            problems.append(
+                f"{post.relative_to(DOCS).as_posix()}: 显示标题里有 {''.join(bad)}，会断链接文本，"
+                f"请转义或去掉：{title}"
+            )
         text = post.read_text(encoding="utf-8")
         ref_ids = set(re.findall(r'id="(ref-\d+)"', text))
         for ref in set(REF_ID_RE.findall(text)):
@@ -166,13 +185,20 @@ def link_problems() -> list[str]:
         if not path.exists():
             problems.append(f"docs/{nav}: 缺失")
             continue
-        for target in LINK_RE.findall(path.read_text(encoding="utf-8")):
+        content = path.read_text(encoding="utf-8")
+        for target in LINK_RE.findall(content):
             if target.startswith(("http://", "https://", "mailto:", "#")):
                 continue
             if not is_link_safe(target):
                 problems.append(f"docs/{nav}: 链接目标含空格等会断解析的字符，点不动：{target}")
             elif not (DOCS / target).exists():
                 problems.append(f"docs/{nav}: 链接目标在磁盘上不存在：{target}")
+        # 目录行的结构体检：显示文本会随标题变，写坏一点整行就退化成文字。
+        for line in content.splitlines():
+            if not line.lstrip().startswith("- ["):
+                continue
+            if not NAV_LINE_RE.fullmatch(line):
+                problems.append(f"docs/{nav}: 这行不是合法链接（显示文本或目标里有会断解析的字符）：{line.strip()[:80]}")
     return problems
 
 

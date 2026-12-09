@@ -19,7 +19,7 @@
 
 **发布流程（2026-12-09 起）**：main 有强保护（PR 必过 + required check `validate` + 禁直推，管理员同样生效），Actions bot 既不能直推、它建的 PR 也不触发 CI，所以 `.github/workflows/sync-articles.yml` 只做 dry-run 预演、不发布。真发布走三步：① `python3 scripts/sync_articles.py --source ~/Developer/social-agent`；② `python3 scripts/validate.py`；③ 分支 → 提交 → PR → CI → 合并，合并进 main 即上线（Pages 从 `docs/` 发布）。新文章先在 `social-agent` 合并稿子，再在 `PUBLISHED` 白名单加一行。
 
-**链接必须「链接安全」（2026-12-09 立）**：生成任何 markdown 链接前，先假定目标名可能是任意字符——文件名不允许出现空格、ASCII 括号、`%`、`#`、`?` 这类会断解析的字符，由 `scripts/sync_articles.py` 的 `safe_name()` 规范化；`deploy.py` 的 `link_problems()` 在每次生成后检查「链接目标不含不安全字符 + 目标文件在磁盘上存在」，有问题非零退出；`scripts/validate.py`（CI）跑同一份检查。
+**链接必须「链接安全」（2026-12-09 立）**：生成任何 markdown 链接前，先假定目标名可能是任意字符——文件名不允许出现空格、ASCII 括号、`%`、`#`、`?` 这类会断解析的字符，由 `scripts/sync_articles.py` 的 `safe_name()` 规范化；**显示文本与文件名是两件事**——文件名求安全，显示标题求可读（`sync_articles.py` 写 `<!-- title: … -->`、`deploy.post_title()` 读它，允许空格与全角标点，但不许含 `[` `]` `\`）；`deploy.py` 的 `link_problems()` 在每次生成后检查「链接目标不含不安全字符 + 目标文件在磁盘上存在」，有问题非零退出；`scripts/validate.py`（CI）跑同一份检查。
 
 **发布验收必须验交互（2026-12-09 立）**：HTTP 200 与正文存在只证明文件取得回来，不证明链接能点。上线后逐项验：① 侧边栏与首页目录里这一篇点进去能到正文；② 正文里的文献上标 / 目录锚点点了能跳到对应位置（`<a href>` 与目标 `id` 对得上）；③ `python3 deploy.py --check` 与 `python3 scripts/validate.py` 都通过。做法：无头浏览器打开线上地址、读渲染后的 DOM 核对，不看状态码就下结论。文献上标由 `deploy.py` 的 `fix_ref_anchors()` 统一改写成 `<h3 id="ref-N">` + `#ref-N`（docsify 自动生成的标题 id 不可预测，实测会给首位数字补 `_`、把 `&` 变成 `amp`），id 不依赖标题文字。这条由上面的机械检查兜住「链接语法与目标存在」，但「实际能点」只能靠这一步眼见为实。
 

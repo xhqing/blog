@@ -257,6 +257,11 @@ def render(src_file: Path, src_root: Path, category: str, date: str, existing: P
     if keywords:
         head += f"关键词: {keywords}.\n"
     head += f"\n{MARKER.format(path=src_file.relative_to(src_root).as_posix())}\n"
+    # 正文一级标题被剥掉了，把原标题带进来给导航用（显示标题求可读，文件名求链接安全）。
+    if "-->" in title:
+        print(f"  ! 标题里有 `-->`，跳过显示标题标记，导航将回退到文件名：{title}")
+    else:
+        head += f"<!-- title: {title} -->\n"
     if src_file.name in ORDER:
         head += f"<!-- order: {ORDER[src_file.name]} -->\n"
     head += "\n"
