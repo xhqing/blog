@@ -3,6 +3,7 @@
 
 <!-- source: social-agent/docs/articles/sharpe-tstat-1.md -->
 <!-- title: 夏普比率与 t 统计量的关系（一） -->
+<!-- short: sharpe-tstat-1 -->
 
 ## 一、符号与口径约定
 
