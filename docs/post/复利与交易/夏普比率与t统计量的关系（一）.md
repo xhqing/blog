@@ -2,7 +2,7 @@
 关键词: 夏普比率, t 检验, t 值, 样本量, 统计显著性.
 
 <!-- source: social-agent/docs/articles/sharpe-tstat-1.md -->
-<!-- title: 夏普比率与 t 检验 t 值的关系（一）：定义与核心恒等式 -->
+<!-- title: 夏普比率与 t 统计量的关系（一） -->
 
 ## 一、符号与口径约定
 
