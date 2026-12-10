@@ -66,6 +66,11 @@ KEYWORDS = {
     "compounding-assumptions.md": "相关性, 非正态, 多重比较",
     "sharpe-tstat-1.md": "夏普比率, t 检验, t 值, 样本量, 统计显著性",
 }
+# 短链名：deploy.py 据此生成 /go/<slug>/ 跳转页（贴到聊天窗口用，比 hash 路由的中文编码地址短一半多）。
+# 不登记就不写标记 = 这篇文章没有短链，行为与以前完全一样。
+SHORT = {
+    "sharpe-tstat-1.md": "sharpe-tstat-1",
+}
 
 MARKER = "<!-- source: social-agent/{path} -->"
 MARKER_RE = re.compile(r"<!-- source: social-agent/(?P<path>[^ ]+) -->")
@@ -264,6 +269,8 @@ def render(src_file: Path, src_root: Path, category: str, date: str, existing: P
         head += f"<!-- title: {title} -->\n"
     if src_file.name in ORDER:
         head += f"<!-- order: {ORDER[src_file.name]} -->\n"
+    if src_file.name in SHORT:
+        head += f"<!-- short: {SHORT[src_file.name]} -->\n"
     head += "\n"
     target = POSTS / category / f"{safe_name(title)}.md"
     return head + body, target
