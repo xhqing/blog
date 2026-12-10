@@ -4,13 +4,15 @@
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-10
+
 ### 新增（文章短链页 `/go/<slug>/`，2026-12-10）
 
 - **为什么改**：docsify 的文章地址是 hash 路由加中文路径，URL 编码后 210 个字符，贴进聊天窗口又长又难读，末尾的编码括号还容易被截断。自建短链页把分享地址压到 48 个字符，不依赖第三方短链服务存活，也不会因为平台拦第三方域名而失效。
 - **改了什么**：① `deploy.py` 按文章头部 `<!-- short: … -->` 生成 `docs/go/<slug>/index.html`——页内用 meta refresh 加 `location.replace` 双保险跳转，同时留一个「点这里」的手动链接；slug 只允许小写字母、数字与连字符，非法或重名直接报错；不再对应任何文章的旧页自动清理（只删带生成标记的页，人手放的不碰）；`collect_problems()` 补一条「标了标记却没有生成页」的检查，漏跑构建时 CI 会红。② `scripts/sync_articles.py` 加 `SHORT` 登记表，同步时把标记写进文章头部。③ 夏普稿登记为 `sharpe-tstat-1`。
 - **链接**：`https://xhqing.github.io/blog/go/sharpe-tstat-1/`，跳转目标与原来的长链接逐字符一致（同一套 URL 编码规则，`/` 保留、中文与全角括号编码）。
 - **影响**：不登记短链的文章零影响，行为与以前完全一样。
-- **验证**：`python3 deploy.py --check` 0 个问题、`python3 scripts/validate.py` 通过；短链页目标 URL 与现有长链接比对一致；重复运行 `deploy.py` 幂等（更新 0 个文件）。
+- **验证**：`python3 deploy.py --check` 0 个问题、`python3 scripts/validate.py` 通过；短链页目标 URL 与现有长链接比对一致；重复运行 `deploy.py` 幂等（更新 0 个文件）。上线后 `https://xhqing.github.io/blog/go/sharpe-tstat-1/` 返回 200，无头浏览器打开会跳到文章，正文标题、`一、符号与口径约定` 小节与 `id="ref-1"` 文献锚点都在 DOM 里。
 
 ### 变更（夏普稿标题改为《夏普比率与 t 统计量的关系（一）》，2026-12-10）
 
