@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+Disallow: /*.md$
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://xhqing.github.io/blog/sitemap.xml

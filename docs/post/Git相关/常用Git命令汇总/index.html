@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>常用Git命令汇总 | 藏经阁</title>
+<meta name="description" content="常用Git命令汇总：sh 基于当前分支新建本地分支xxx并切换到新建的本地分支xxx git checkout -b xxx 基于当前分支新建本地分支xxx git branch xxx 切换到xxx分支 git checkout xxx ">
+<meta name="author" content="碳基长官">
+<link rel="canonical" href="https://xhqing.github.io/blog/post/Git%E7%9B%B8%E5%85%B3/%E5%B8%B8%E7%94%A8Git%E5%91%BD%E4%BB%A4%E6%B1%87%E6%80%BB/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="常用Git命令汇总 | 藏经阁">
+<meta property="og:description" content="常用Git命令汇总：sh 基于当前分支新建本地分支xxx并切换到新建的本地分支xxx git checkout -b xxx 基于当前分支新建本地分支xxx git branch xxx 切换到xxx分支 git checkout xxx ">
+<meta property="og:url" content="https://xhqing.github.io/blog/post/Git%E7%9B%B8%E5%85%B3/%E5%B8%B8%E7%94%A8Git%E5%91%BD%E4%BB%A4%E6%B1%87%E6%80%BB/">
+<meta property="og:site_name" content="藏经阁">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../../assets/katex.css">
+<link rel="stylesheet" href="../../../assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "常用Git命令汇总", "description": "常用Git命令汇总：sh 基于当前分支新建本地分支xxx并切换到新建的本地分支xxx git checkout -b xxx 基于当前分支新建本地分支xxx git branch xxx 切换到xxx分支 git checkout xxx ", "datePublished": "2023-07-11", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "碳基长官"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://xhqing.github.io/blog/post/Git%E7%9B%B8%E5%85%B3/%E5%B8%B8%E7%94%A8Git%E5%91%BD%E4%BB%A4%E6%B1%87%E6%80%BB/"}, "keywords": "git"}</script>
+</head>
+<body>
+<header class="site"><div class="wrap"><a href="../../../">藏经阁</a><span class="sub">碳基长官的技术笔记：交易机制、统计检验、机器学习与工程实践。公式与推导写全，结论</span></div></header>
+<main class="wrap">
+<h1>常用Git命令汇总</h1>
+<div class="meta"><span>2023-07-11</span><span>关键词：git</span></div>
+<pre><code class="language-sh">## 基于当前分支新建本地分支xxx并切换到新建的本地分支xxx
+git checkout -b xxx
+
+## 基于当前分支新建本地分支xxx
+git branch xxx
+
+## 切换到xxx分支
+git checkout xxx
+
+## 查看所有分支(本地和远程)
+git branch -a
+
+## 当前目录为项目根目录，添加/提交/推送(个人习惯，这里使用的是设置在~/.bashrc或~/.zshrc里面的alias)
+gd &amp;&amp; gc &quot;update&quot; &amp;&amp; gp   # 原命令：git add . &amp;&amp; git commit -m &quot;update&quot; &amp;&amp; git push
+
+## 拉取远程仓库的当前分支并合并到本地当前分支(个人习惯，这里使用的是设置在~/.bashrc或~/.zshrc里面的alias)
+gpll   # 原命令：git pull
+
+## 同步xxx分支代码到当前分支，基于设置：git config pull.rebase false
+git pull origin xxx
+
+## 同步本地xxx分支代码到当前分支
+git merge xxx
+
+## 查看有冲突的文件(路径)
+git status
+```
+</code></pre>
+<nav class="pager"><a href="Statistics/%E5%8F%82%E6%95%B0%E4%BC%B0%E8%AE%A1/">← 参数估计</a><a href="Statistics/%E5%9F%BA%E7%A1%80%E6%A6%82%E5%BF%B5/"> 基础概念 →</a></nav>
+</main>
+<footer class="site"><div class="wrap">藏经阁 · 版权归作者所有 · <a href="../../../">回到首页</a></div></footer>
+</body>
+</html>

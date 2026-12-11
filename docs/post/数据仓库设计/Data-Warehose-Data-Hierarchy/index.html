@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data-Warehose-Data-Hierarchy | 藏经阁</title>
+<meta name="description" content="Data-Warehose-Data-Hierarchy：Each company's business can be layered according to its own business needs; Currently more popular data layer:">
+<meta name="author" content="碳基长官">
+<link rel="canonical" href="https://xhqing.github.io/blog/post/%E6%95%B0%E6%8D%AE%E4%BB%93%E5%BA%93%E8%AE%BE%E8%AE%A1/Data-Warehose-Data-Hierarchy/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Data-Warehose-Data-Hierarchy | 藏经阁">
+<meta property="og:description" content="Data-Warehose-Data-Hierarchy：Each company's business can be layered according to its own business needs; Currently more popular data layer:">
+<meta property="og:url" content="https://xhqing.github.io/blog/post/%E6%95%B0%E6%8D%AE%E4%BB%93%E5%BA%93%E8%AE%BE%E8%AE%A1/Data-Warehose-Data-Hierarchy/">
+<meta property="og:site_name" content="藏经阁">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../../assets/katex.css">
+<link rel="stylesheet" href="../../../assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Data-Warehose-Data-Hierarchy", "description": "Data-Warehose-Data-Hierarchy：Each company's business can be layered according to its own business needs; Currently more popular data layer:", "datePublished": "2022-10-26", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "碳基长官"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://xhqing.github.io/blog/post/%E6%95%B0%E6%8D%AE%E4%BB%93%E5%BA%93%E8%AE%BE%E8%AE%A1/Data-Warehose-Data-Hierarchy/"}, "keywords": "Data Warehouse, Data Hierarchy"}</script>
+</head>
+<body>
+<header class="site"><div class="wrap"><a href="../../../">藏经阁</a><span class="sub">碳基长官的技术笔记：交易机制、统计检验、机器学习与工程实践。公式与推导写全，结论</span></div></header>
+<main class="wrap">
+<h1>Data-Warehose-Data-Hierarchy</h1>
+<div class="meta"><span>2022-10-26</span><span>关键词：Data Warehouse, Data Hierarchy</span></div>
+<p>Each company's business can be layered according to its own business needs; Currently more popular data layer: <strong>Data Operation Layer</strong>, <strong>Data Warehouse Layer</strong>, <strong>Data Service Layer</strong>.</p>
+<h2 id="data-operation-layer">Data Operation Layer</h2>
+<p><strong>Operation Data Store, ODS</strong>. Data preparation area, also known as <strong>Paste Source Layer</strong>. The main functions of this layer:</p>
+<ul>
+<li>The ODS is the staging area for the back data warehouse layer</li>
+<li>Provide raw data for the DWD layer</li>
+<li>Reduce the impact on business systems</li>
+<li>In order to consider the subsequent need to trace the data, it is not recommended to do too much data cleaning for this layer, just access the original data intact</li>
+</ul>
+<p>The data in this layer is the source of processing data in the subsequent data warehouse.</p>
+<h2 id="data-warehouse-layer">Data Warehouse Layer</h2>
+<p>Data warehouse layer can be divided into three layers from top to bottom: <strong>Data Detail Layer</strong>, <strong>Data Intermediate Layer</strong>, <strong>Data Service Layer</strong>.</p>
+<h3 id="data-detail-layer">Data Detail Layer</h3>
+<p><strong>Data Warehouse Details, DWD</strong>.</p>
+<p>This layer is the isolation layer between the business layer and the data warehouse, and maintains the same data granularity as the ODS layer. It is mainly for ODS data layer to do some data cleaning and standardized operations, such as removing empty data, dirty data, outliers and so on.</p>
+<p>In order to improve the ease of use of the Data Detail Layer, this layer usually adopts some dimension degradation methods to degrade the dimensions to the fact table and reduce the association between the fact table and the dimension table.</p>
+<h3 id="data-middle-layer">Data Middle Layer</h3>
+<p><strong>Data Warehouse Middle, DWM</strong>.</p>
+<p>Based on the data of the DWD layer, this layer performs some slight aggregation operations on the data to generate some intermediate result tables, so as to improve the reusability of common indicators and reduce the work of repeated processing. </p>
+<p>In short, aggregate the common core dimensions and calculate the corresponding statistical indicators.</p>
+<h3 id="data-service-layer">Data Service Layer</h3>
+<p><strong>Data Warehouse Service, DWS</strong>.</p>
+<p>This layer is a <strong>Data Service Layer</strong> based on the basic data on DWM, which is integrated and summarized <strong>to analyze a topic domain</strong>. Generally, it is a wide table, which is used to provide follow-up business queries, OLAP analysis, data distribution, etc.</p>
+<p>In general, this layer will have relatively few data tables; A table covers a large amount of business content. Because it has many fields, it is also called a wide table.</p>
+<h2 id="data-application-layer">Data Application Layer</h2>
+<p><strong>Application Data Service, ADS</strong>.</p>
+<p>This layer mainly provides data for data products and data analysis, which is generally stored in ES, Redis, PostgreSQL and other systems for online system use. It can also be stored in Hive or Druid for data analysis and data mining. For example, common data reports are stored here.</p>
+<nav class="pager"><a href="Python%E7%9B%B8%E5%85%B3/%E6%9B%B4%E6%8D%A2Python-pip%E5%AE%89%E8%A3%85%E6%BA%90/">← 更换Python-pip安装源</a><a href="Java%E7%9B%B8%E5%85%B3/MacOS-Java_HOME%E8%AE%BE%E7%BD%AE/"> MacOS-Java_HOME设置 →</a></nav>
+</main>
+<footer class="site"><div class="wrap">藏经阁 · 版权归作者所有 · <a href="../../../">回到首页</a></div></footer>
+</body>
+</html>
