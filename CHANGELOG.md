@@ -4,11 +4,13 @@
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-11
+
 ### 新增（站点改成构建时静态生成，2026-12-10）
 
 - **为什么改**：docsify 用的是 hash 路由加浏览器端渲染，实测首页 HTML 只有 `<div id="app"></div>`、`<title>` 是「藏经阁」、description 是占位符 `Description`，`site:xhqing.github.io` 一条博客页面都搜不到。28 篇文章对搜索引擎等于 0 个页面，被动流量从根上没有。
 - **改了什么**：① 新增 `build.py`——读 `docs/post/**.md`，为每篇输出 `docs/post/<分类>/<文件名>/index.html`（正文、图片、公式都在 HTML 里），并生成首页、`sitemap.xml`、`robots.txt`、`llms.txt`、`feed.xml`、`/go/<slug>/` 短链页；② 新增 `scripts/render_math.js`——一次进程批量调 KaTeX 服务端渲染，输出含 MathML，代码块与货币符号不会误判；③ `rewrite_links()` 重算相对路径（页面比 md 深一层），`.md` 互相链接转成静态 URL；④ 每页注入独立 title / description / canonical / og 与 `TechArticle` 结构化数据；⑤ 首页带一段 JS，把 `#/post/...` 旧链接转到新地址；⑥ 新增 `requirements.txt`（markdown、jinja2）与 `docs/assets/`（站点样式、KaTeX 样式与字体）。
-- **验证**：本地起 HTTP 服务逐项验——首页 28 条链接、文章页 200 且 30 个 MathML、图片路径 `../img/...` 全部 200、短链页跳转正确、sitemap / robots / llms / feed 均可访问；`python3 scripts/validate.py` 与 `python3 deploy.py --check` 均通过。
+- **验证**：本地起 HTTP 服务逐项验——首页 28 条链接、文章页 200 且 30 个 MathML、图片路径 `../img/...` 全部 200、短链页跳转正确、sitemap / robots / llms / feed 均可访问；`python3 scripts/validate.py` 与 `python3 deploy.py --check` 均通过。上线后复核：首页 28 条链接、文章页 116 KB 含 30 个 MathML 与可读正文（不依赖 JS）、图片 200、`robots.txt` 放行 3 个 AI 爬虫、`llms.txt` 28 条。
 - **影响**：站点 URL 从 `#/post/...` 变成 `/post/<分类>/<文件名>/`，旧地址由首页 JS 兜底。`deploy.py` 保留（管链接安全与文献锚点，`_sidebar.md` 仍由它生成供 CI 检查），但不再渲染站点。
 
 
