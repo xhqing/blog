@@ -21,6 +21,15 @@
 
 **链接必须「链接安全」（2026-12-09 立）**：生成任何 markdown 链接前，先假定目标名可能是任意字符——文件名不允许出现空格、ASCII 括号、`%`、`#`、`?` 这类会断解析的字符，由 `scripts/sync_articles.py` 的 `safe_name()` 规范化；**显示文本与文件名是两件事**——文件名求安全，显示标题求可读（`sync_articles.py` 写 `<!-- title: … -->`、`deploy.post_title()` 读它，允许空格与全角标点，但不许含 `[` `]` `\`）；`deploy.py` 的 `link_problems()` 在每次生成后检查「链接目标不含不安全字符 + 目标文件在磁盘上存在」，有问题非零退出；`scripts/validate.py`（CI）跑同一份检查。
 
+**站点是构建时静态生成的（2026-12-10 起，取代 docsify 的 hash 路由）**：`build.py` 读 `docs/post/**.md`，为每篇文章输出 `docs/post/<分类>/<文件名>/index.html`（正文与公式都在 HTML 里），同时生成首页、`sitemap.xml`、`robots.txt`、`llms.txt`、`feed.xml` 与 `/go/<slug>/` 短链页。
+
+- **为什么换**：docsify 是 hash 路由 + 浏览器渲染，实测首页 HTML 只有 `<div id="app"></div>`，`site:` 查询一条都搜不到，28 篇文章对搜索引擎等于 0 个页面。
+- **改内容后必须重新生成**：`python3 build.py`，生成物随源码一起提交（Pages 直接从 `docs/` 发布，CI 不跑构建）。依赖：`requirements.txt` 加 Node 的 `katex`（本地在 `tmp/node`，脚本 `scripts/render_math.js` 批量渲染公式）。
+- **公式是服务端渲染的**：KaTeX 输出含 MathML，搜索引擎与 AI 读到的是排版好的公式；代码块里的 `$` 与「$5 这类货币」不会误判成公式。
+- **图片与相对链接**：文章在 `post/<分类>/x.md`、页面在 `post/<分类>/x/index.html`，深了一层，所以 `build.py` 的 `rewrite_links()` 会重算所有相对路径；`.md` 之间的链接自动转成静态页 URL。
+- **旧链接不失效**：首页带一段 JS，把 `#/post/...` 的旧地址转到新地址；短链页 `/go/<slug>/` 改指新 URL。
+- **`deploy.py` 仍保留**：它管链接安全与文献锚点，`_sidebar.md` / `docs/README.md` 还是它生成（`validate.py` 要用），但已经不是站点的渲染路径。
+
 **发布验收必须验交互（2026-12-09 立）**：HTTP 200 与正文存在只证明文件取得回来，不证明链接能点。上线后逐项验：① 侧边栏与首页目录里这一篇点进去能到正文；② 正文里的文献上标 / 目录锚点点了能跳到对应位置（`<a href>` 与目标 `id` 对得上）；③ `python3 deploy.py --check` 与 `python3 scripts/validate.py` 都通过。做法：无头浏览器打开线上地址、读渲染后的 DOM 核对，不看状态码就下结论。文献上标由 `deploy.py` 的 `fix_ref_anchors()` 统一改写成 `<h3 id="ref-N">` + `#ref-N`（docsify 自动生成的标题 id 不可预测，实测会给首位数字补 `_`、把 `&` 变成 `amp`），id 不依赖标题文字。这条由上面的机械检查兜住「链接语法与目标存在」，但「实际能点」只能靠这一步眼见为实。
 
 **对外分享用短链页 `/go/<slug>/`（2026-12-10 立）**：docsify 的文章地址是 hash 路由加中文路径，URL 编码后 210 个字符，贴进聊天窗口又长又难读。文章头部标 `<!-- short: slug -->`（同步稿在 `scripts/sync_articles.py` 的 `SHORT` 表登记），`deploy.py` 就生成 `docs/go/<slug>/index.html` 跳转页：`https://xhqing.github.io/blog/go/<slug>/`，48 个字符。slug 只允许小写字母、数字与连字符，非法或重名直接报错；文章改名或下线时旧页自动清理（只删带生成标记的页）；标了标记却没生成页，`deploy.py --check` 与 CI 都会红。**发帖、写摘要、群里分享一律用短链**，长链接只在必须精确指向某个锚点时用。

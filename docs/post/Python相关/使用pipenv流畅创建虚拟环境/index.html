@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>使用pipenv流畅创建虚拟环境 | 藏经阁</title>
+<meta name="description" content="使用pipenv流畅创建虚拟环境：实验基于pyenv-2.3.2, pipenv-2022.7.24. 流畅使用pipenv需要的准备 使用过 pipenv 的应该都知道pipenv --python path/to/python 可以用 path 指向">
+<meta name="author" content="碳基长官">
+<link rel="canonical" href="https://xhqing.github.io/blog/post/Python%E7%9B%B8%E5%85%B3/%E4%BD%BF%E7%94%A8pipenv%E6%B5%81%E7%95%85%E5%88%9B%E5%BB%BA%E8%99%9A%E6%8B%9F%E7%8E%AF%E5%A2%83/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="使用pipenv流畅创建虚拟环境 | 藏经阁">
+<meta property="og:description" content="使用pipenv流畅创建虚拟环境：实验基于pyenv-2.3.2, pipenv-2022.7.24. 流畅使用pipenv需要的准备 使用过 pipenv 的应该都知道pipenv --python path/to/python 可以用 path 指向">
+<meta property="og:url" content="https://xhqing.github.io/blog/post/Python%E7%9B%B8%E5%85%B3/%E4%BD%BF%E7%94%A8pipenv%E6%B5%81%E7%95%85%E5%88%9B%E5%BB%BA%E8%99%9A%E6%8B%9F%E7%8E%AF%E5%A2%83/">
+<meta property="og:site_name" content="藏经阁">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../../assets/katex.css">
+<link rel="stylesheet" href="../../../assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "使用pipenv流畅创建虚拟环境", "description": "使用pipenv流畅创建虚拟环境：实验基于pyenv-2.3.2, pipenv-2022.7.24. 流畅使用pipenv需要的准备 使用过 pipenv 的应该都知道pipenv --python path/to/python 可以用 path 指向", "datePublished": "2022-09-04", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "碳基长官"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://xhqing.github.io/blog/post/Python%E7%9B%B8%E5%85%B3/%E4%BD%BF%E7%94%A8pipenv%E6%B5%81%E7%95%85%E5%88%9B%E5%BB%BA%E8%99%9A%E6%8B%9F%E7%8E%AF%E5%A2%83/"}, "keywords": "pipenv, pyenv"}</script>
+</head>
+<body>
+<header class="site"><div class="wrap"><a href="../../../">藏经阁</a><span class="sub">碳基长官的技术笔记：交易机制、统计检验、机器学习与工程实践。公式与推导写全，结论</span></div></header>
+<main class="wrap">
+<h1>使用pipenv流畅创建虚拟环境</h1>
+<div class="meta"><span>2022-09-04</span><span>关键词：pipenv, pyenv</span></div>
+<p>实验基于pyenv-2.3.2, pipenv-2022.7.24.</p>
+<h2 id="pipenv">流畅使用pipenv需要的准备</h2>
+<p>使用过 pipenv 的应该都知道<code>pipenv --python path/to/python</code>可以用 path 指向的 Python 解释器版本创建 Python 虚拟环境，然而实际上如果每次都要去找 Python 解释器的路径还是比较麻烦的，实际上 pipenv 也可以直接指定 Python 版本：如<code>pipenv --python 3.19.12</code>，如果 pipenv 在本机没有找到相应版本的 Python 则会从 www.python.org 下载相应的版本，这里 pipenv 实际上调用了 pyenv 来下载相应的 Python 版本，这里存在 2 个问题：</p>
+<ul>
+<li>1、安装pipenv的时候并没有自动安装pyenv，使用了<code>pipenv --python 3.9.12</code>这个命令，报错提示也不会提示你安装pyenv；</li>
+<li>2、经过一番查看文档，知道要先安装 pyenv，然而安装了 pyenv 后从 www.python.org 下载 Python 不知到要等到什么时候才能下载完。</li>
+</ul>
+<p>第 1 个问题很简单，安装一下 pyenv 就好了:</p>
+<pre><code class="language-sh">brew install pyenv
+</code></pre>
+<p>第 2 个问题可以通过以下方式解决：</p>
+<pre><code class="language-python">import os
+
+first = [&quot;3&quot;]
+second = [str(x) for x in range(6,11)]
+third = [str(x) for x in range(14)]
+versions = []
+for f in first:
+    for s in second:
+        for t in third:
+            versions.append(f+&quot;.&quot;+s+&quot;.&quot;+t)
+
+for v in versions:
+    try:
+        os.system(f&quot;wget https://npm.taobao.org/mirrors/python/{v}/Python-{v}.tar.xz -P ~/.pyenv/cache/&quot;)
+    except:
+        continue
+</code></pre>
+<p>也就是先把大部分 Python 版本缓存在<code>~/.pyenv/cache/</code>，pyenv 知道缓存目录已经有了相应版本的 Python 就不会去下载了。</p>
+<h2 id="_1">结合实际得出的个人感觉更好的方法</h2>
+<p>虽然在<code>~/.pyenv/cache/</code>有了 Python 的压缩文件，但此时 Python 还未编译安装(编译安装好的 Python 版本会保存在<code>~/.pyenv/versions/</code>下)，虽然在使用 <code>pipenv --python x.x.xx</code>的时候如果 <code>~/.pyenv/versions/</code>目录下没有相应的 Python 版本 pipenv 会提示是否使用 pyenv 安装相应的版本，但此时有 2 个问题：</p>
+<ul>
+<li>1）并不能够百分百保证<code>~/.pyenv/cache/</code>目录下有你想要的版本，如果没有的话，pyenv 又会跑到 Python 官网去下载，又不知道要等到猴年马月，最后只能<code>Ctr+C</code>中断；</li>
+<li>2）就算<code>~/.pyenv/cache/</code>中有你想要的 Python 版本，此时使用 pyenv 安装并不一定能安装成功，这个和系统环境等各方面的原因有关，但此时还是在使用<code>pipenv --python x.x.xx</code>这个命令的过程中，从使用体验上会有<code>pipenv --python x.x.xx</code>不好用的感觉，实际上相比于<code>pipenv --python path/to/python</code>这个命令要好用的多，因为后者还经常要去查一下 python 解释器的路径；</li>
+</ul>
+<p>所以目前除了更改<code>pyenv</code>和<code>pipenv</code>的源码外，最方便的方法是：把 pyenv 安装 Python 和使用 pipenv 创建虚拟环境这两件事隔离开来操作，当使用<code>pipenv --python x.x.xx</code>时如果提示是否使用 pyenv 安装 Python，直接选择拒绝，转而手动去使用 pyenv 安装相应版本的解释器到<code>~/.pyenv/versions/</code>下，或者选择其它的 Python 解释器路径，这个时候确实有点麻烦，为了尽可能避免这种麻烦事的发生，在使用 pipenv 之前应该手动使用 pyenv 把尽可能多的 Python 版本安装进<code>~/.pyenv/versions/</code>目录下。使用 pyenv 批量安装 Python 参见：https://github.com/xhqing/pipenv-prepare</p>
+<nav class="pager"><a href="%E9%AB%98%E6%95%88%E7%8E%87%E8%BD%AF%E4%BB%B6%E6%88%96%E6%96%B9%E6%B3%95/Mac%E5%AE%89%E8%A3%85vscode%E6%9C%80%E5%BF%AB%E7%9A%84%E6%96%B9%E6%B3%95/">← Mac安装vscode最快的方法</a><a href="%E6%A8%A1%E5%BC%8F%E8%AF%86%E5%88%AB%E4%B8%8E%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E5%85%B3%E4%BA%8E%E6%95%B0%E6%8D%AE%E6%AD%A3%E6%80%81%E5%8C%96/"> 关于数据正态化 →</a></nav>
+</main>
+<footer class="site"><div class="wrap">藏经阁 · 版权归作者所有 · <a href="../../../">回到首页</a></div></footer>
+</body>
+</html>

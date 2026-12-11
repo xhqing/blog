@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>假设检验 | 藏经阁</title>
+<meta name="description" content="假设检验：什么是假设检验 在总体的分布函数完全未知或只知其形式、但不知其参数的情况，为了推断总体的某些未知特性，提出某些关于总体的假设。我们要根据样本对所提出的假设做出是拒绝还是接受的决策，假设检验就是做出这一决策的过程。 单个总">
+<meta name="author" content="碳基长官">
+<link rel="canonical" href="https://xhqing.github.io/blog/post/Statistics/%E5%81%87%E8%AE%BE%E6%A3%80%E9%AA%8C/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="假设检验 | 藏经阁">
+<meta property="og:description" content="假设检验：什么是假设检验 在总体的分布函数完全未知或只知其形式、但不知其参数的情况，为了推断总体的某些未知特性，提出某些关于总体的假设。我们要根据样本对所提出的假设做出是拒绝还是接受的决策，假设检验就是做出这一决策的过程。 单个总">
+<meta property="og:url" content="https://xhqing.github.io/blog/post/Statistics/%E5%81%87%E8%AE%BE%E6%A3%80%E9%AA%8C/">
+<meta property="og:site_name" content="藏经阁">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../../assets/katex.css">
+<link rel="stylesheet" href="../../../assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "假设检验", "description": "假设检验：什么是假设检验 在总体的分布函数完全未知或只知其形式、但不知其参数的情况，为了推断总体的某些未知特性，提出某些关于总体的假设。我们要根据样本对所提出的假设做出是拒绝还是接受的决策，假设检验就是做出这一决策的过程。 单个总", "datePublished": "2023-07-05", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "碳基长官"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://xhqing.github.io/blog/post/Statistics/%E5%81%87%E8%AE%BE%E6%A3%80%E9%AA%8C/"}, "keywords": "假设检验, A/B测试"}</script>
+</head>
+<body>
+<header class="site"><div class="wrap"><a href="../../../">藏经阁</a><span class="sub">碳基长官的技术笔记：交易机制、统计检验、机器学习与工程实践。公式与推导写全，结论</span></div></header>
+<main class="wrap">
+<h1>假设检验</h1>
+<div class="meta"><span>2023-07-05</span><span>关键词：假设检验, A/B测试</span></div>
+<h2 id="_1">什么是假设检验</h2>
+<p>在总体的分布函数完全未知或只知其形式、但不知其参数的情况，为了推断总体的某些未知特性，提出某些关于总体的假设。我们要根据样本对所提出的假设做出是拒绝还是接受的决策，假设检验就是做出这一决策的过程。</p>
+<h2 id="_2">单个总体参数的假设检验</h2>
+<p>验证某个总体的均值、标准差或比例和一个常数的大小关系，称为单总体的假设检验(或单样本的假设检验)。</p>
+<h2 id="_3">两个总体参数的假设检验</h2>
+<p>验证两个总体的均值、标准差或比例之间的大小关系，则称为双总体的假设检验(或双样本的假设检验)。</p>
+<h2 id="ab"><strong>A/B测试原理简介</strong></h2>
+<p>A/B测试的核心就是<strong>假设检验</strong>。A/B测试中的假设检验就是检验实验组与对照组的某个指标是否有显著差异。</p>
+<p>既然是假设检验，那么就是先假设，再收集数据，最后根据收集的数据来做检验。</p>
+<p>假设一般成对出现，分为<strong>零假设</strong>和<strong>备择假设</strong>。</p>
+<p>在A/B测试中，零假设是：实验组与对照组的某个指标相同，无显著差异；备择假设是：实验组与对照组的某个指标不同，有显著差异。</p>
+<p>举个例子，我们优化了某算法，想提高页面的点击率，针对这个场景的A/B测试，零假设是： 新算法与老算法的页面点击率无明显差异；备择假设是： 新算法与老算法的页面点击率有显著差异。</p>
+<p>一般来说，我们是通过具体的检验指标类型来找寻相应的检验方法。常见的检验指标类型有<strong>均值指标</strong>、<strong>标准差指标</strong>和<strong>比例指标</strong>，分别对应假设检验中对总体的均值、标准差和比例的检验。比如，上述新老算法优化页面点击率(点击率属于比例指标)的A/B测试实验属于双样本(双总体)比例假设检验。</p>
+<p>由于A/B测试实验本身需要实验组和对照组之间进行对比，因此都属于双样本(双总体)假设检验。</p>
+<p>确定了检验指标之后就可以根据其它条件(如总体方差是否可依据经验视为已知等)确定检验方法，然后确定实验所需最小样本量计算方式，以及估算实验周期等。</p>
+<h2 id="ab_1"><strong>A/B测试详细流程</strong></h2>
+<p>假设检验，大体上可以分为3步，即提出假设、收集数据和数据检验。应用到具体的A/B测试场景中从假设到检验根据实际情况会有一个较长的实验流程，大部分情况下这个流程可以用下图表示清楚。</p>
+<p><img alt="image-20230705151716666" src="../img/image-20230705151716666.png"></p>
+<p><strong>选取指标</strong>：在做A/B测试之前，我们一定要清楚，我们实验的目标是什么。并落地到具体的几个指标上，这几个指标对于度量实验结果，有非常明显的帮助。但是，指标也要分层级，唯一一个核心指标加上多个观察指标。</p>
+<p>核心指标用来度量我们这次实验的效果，以及计算相应的样本量，这个是假设检验要检验的指标；观察指标则用来度量该实验对其他数据的影响，其它指标不是这次实验要检验的主要对象，我们可以通过观察来感觉其它指标是否也有明显的变化，当样本量及其它条件满足的时候也可以对其它指标进行检验，当条件不满足的时候可以重新设计实验来检验其它指标以验证猜想。</p>
+<p><strong>建立假设</strong>：建立零假设和备择假设。零假设是实验组与对照组没有显著差异，简单讲就是在实验组中所做的改变并没有观察到明显的效果；备择假设是实验组与对照组有显著差异，简单讲就是实验组中所做的改变有被观察到有明显的效果。</p>
+<p><strong>选取实验单位</strong>：绝大部分情况下都是使用用户来作为实验单位，即一个用户就是一个样本，用户分流后保证不会出现一些用户同时出现在实验组和对照组。但是有时候也要具体情况具体分析。</p>
+<p><strong>计算样本量</strong>：计算实验所需要的最小样本量是多少。由中心极限定理易知，样本量固然是越大越好，然而实际情况中样本的采集会有很多限制，比如在线广告投放的A/B测试，所需样本量太大会导致实验成本太高，这个时候就需要一个合适的样本量的实验，保证实验成本是可以接受的。降低实验成本的方法可以考虑：使用不同的检验指标、使用不同的检验方法和其它一些可以降低广告花费的方法。</p>
+<h2 id="ab_2">A/B测试代码实践</h2>
+<p>由于A/B测试都属于双总体(双样本)假设检验，而根据检验指标的不同双总体(双样本)假设检验可以分为三种：双总体(双样本)均值假设检验、双总体(双样本)标准差假设检验和双总体(双样本)比例假设检验。后续分别对这三种情况进行代码实践。</p>
+<h3 id="_4">双总体(双样本)均值假设检验</h3>
+<h3 id="_5">双总体(双样本)标准差假设检验</h3>
+<h3 id="_6">双总体(双样本)比例假设检验</h3>
+<p><strong>案例</strong>：某公司原来的购买转化率是30%左右，现在想通过把其网页上的“购买”按钮加大一倍，使购买转化率提升到33%以上。</p>
+<p>解读：原来的购买转化率是30%左右，这个30%是对总体的一个估计值，在这个估计值比较准的前提下，当样本量达到一定程度的时候实际购买转化率应该会非常接近这个值，也就是说要在对照组的估计值比较准的前提下做这个A/B测试实验才有意义，这里案例是直接给出了对照组的比例的总体的估计值，实际情况中需要先把这个对照组的比例的总体的估计值计算出来，然后再做A/B测试实验，而不是随意根据经验或少量样本计算出一个比例就直接作为估计值；最终目的是想要使购买转化率提高到33%以上，意思就是加大的“购买”按钮的大小后，想要使购买转化率对总体的估计值达到33%以上，也就是说如果估计值比较准的话，在样本量达到一定程度后实际购买转化率就会非诚接近这个估计值。</p>
+<p>可以看到这里的对比指标是购买转化率，因此这里适用双总体(双样本)比例检验。</p>
+<p><strong>原假设</strong>：对照组的购买转化率与实验组的购买转化率无显著差异；</p>
+<p><strong>备择假设</strong>：对照组的购买转化率与实验组的购买转化率有显著差异。</p>
+<h4 id="_7">计算最小样本量</h4>
+<p>假设我想要达到的功效为80%，显著性水平为5%，通过<code>statsmodels</code>计算最小样本量的步骤如下：</p>
+<p>首先计算出我们想要达到的效应量，即购买转化率提升到33%对应的效应量是多少，然后再通过效应量，功效，显著性水平计算出每组所需的最小样本量。</p>
+<pre><code class="language-python">## 代码位置：https://github.com/xhqing/statistics/blob/main/ab_test/sample_size.py
+
+from statsmodels.stats.proportion import proportion_effectsize
+from statsmodels.stats.power import zt_ind_solve_power
+
+effect_size = proportion_effectsize(prop1=0.3, prop2=0.33, method='normal') ## Cohen's h效应量
+sample_size = zt_ind_solve_power(effect_size=effect_size, nobs1=None, alpha=0.05, power=0.8, ratio=1.0, alternative='two-sided')
+
+print(round(sample_size))
+</code></pre>
+<p><code>zt_ind_solve_power</code>函数里的参数<code>ratio=1</code>表示实验组和对照组的样本量相同，<code>alternative='two-sided'</code>表示是双尾检验。 </p>
+<p>计算结果是：每组至少需要3762个样本。</p>
+<h4 id="p">计算p值</h4>
+<p>假设两种方案各有5000个用户参与测试，原方案有1545个用户完成转化，优化方案有1670个用户完成转化。用<code>statsmodels</code>计算p值：</p>
+<pre><code class="language-python">## 代码位置：https://github.com/xhqing/statistics/blob/main/ab_test/p_value.py
+from statsmodels.stats.proportion import proportions_ztest
+z_score, p_value = proportions_ztest(count=[1545,1670], nobs=[5000,5000], value=None, alternative='two-sided')
+print(p_value)
+</code></pre>
+<p><code>proportions_ztest</code>函数里的count表示对照组和实验组完成转化的人数，<code>nobs</code>表示各组观测人数(样本数)。</p>
+<p>计算出的p值约为：0.007，p&lt;α=0.05，结果是显著的。</p>
+<h4 id="_8">计算置信区间</h4>
+<pre><code class="language-python">## 代码位置：https://github.com/xhqing/statistics/blob/main/ab_test/confidence_interval.py
+
+p1 = 1545/5000
+p2 = 1670/5000
+n1 = n2 = 5000
+p = (n1*p1+n2*p2)/(n1+n2)
+
+from scipy.stats import norm
+
+## 计算临界值
+z_critical = norm.ppf(0.975) 
+
+## 计算边际误差
+margin = z_critical*(p*(1-p)*(1/n1+1/n2))**0.5 
+
+## 计算置信区间下限
+lower = p - margin
+## 计算置信区间上限
+upper = p + margin
+
+print((round(lower,2), round(upper,2))
+</code></pre>
+<p>计算得出置信区间是(0.3, 0.34)。</p>
+<h4 id="cohens-h">计算Cohen's h效应量</h4>
+<p>关于<a href="https://xhqing.github.io/blog/#/post/Statistics/%E7%BB%9F%E8%AE%A1%E5%AD%A6%E5%9F%BA%E7%A1%80%E6%9C%AF%E8%AF%AD">Cohen's h效应量</a></p>
+<pre><code class="language-python">## 代码位置：https://github.com/xhqing/statistics/blob/main/ab_test/cohen_h.py
+
+import numpy as np
+from statsmodels.stats.proportion import proportion_effectsize
+
+p1 = 1545/5000
+p2 = 1670/5000
+
+cohen_h = abs(proportion_effectsize(p1, p2))
+
+print(f&quot;Cohen's h: {cohen_h:.6f}&quot;)
+</code></pre>
+<h4 id="_9">实验报告</h4>
+<ol>
+<li>描述统计</li>
+</ol>
+<p>对照组样本：5000个用户，其中有1545人完成购买转化，占比p1=0.309。</p>
+<p>实验组样本：5000个用户，其中有1670人完成购买转化。占比p2=0.334。</p>
+<ol start="2">
+<li>推断统计</li>
+</ol>
+<p>（1）假设检验</p>
+<p>原假设：实验组的购买转化率p2-对照组的购买转化率p1=0</p>
+<p>备择假设：实验组的购买转化率p2-对照组的购买转化率p1≠0</p>
+<p>检验类型：双总体(双样本)比例假设检验</p>
+<p>样本量：对照组5000，实验组5000</p>
+<p>抽样分布类型：p1-p2近似正态分布</p>
+<p>检验方向：双尾</p>
+<p>显著性水平α：0.05</p>
+<p>检验统计量的值：-2.68</p>
+<p>p值：0.007</p>
+<p>结论：p&lt;α，拒绝原假设，实验组的购买转化率与对照组的购买转化率之间有显著差异。</p>
+<p>（2）置信区间</p>
+<p>置信度：0.95</p>
+<p>置信度对应的检验统计量的值：-1.96, 1.96</p>
+<p>置信区间：(0.3, 0.34)</p>
+<ol start="3">
+<li>效应量</li>
+</ol>
+<p>效应量的类型：Cohen's h</p>
+<p>效应量的值：0.053536</p>
+<p>对效应量的解释：效应量低于0.2，属于小效应量，虽然实验组的购买转化率与对照组的购买转化率之间的差异具有显著性，但差异不大。</p>
+<p>最终结论：实验组的购买转化率与对照组的购买转化率之间有显著差异，虽然差异不大，但达到优化目标。</p>
+<nav class="pager"><a href="Statistics/%E5%9F%BA%E7%A1%80%E6%A6%82%E5%BF%B5/">← 基础概念</a><a href="Conda%E7%9B%B8%E5%85%B3/%E5%B8%B8%E7%94%A8Conda%E5%91%BD%E4%BB%A4%E6%B1%87%E6%80%BB/"> 常用Conda命令汇总 →</a></nav>
+</main>
+<footer class="site"><div class="wrap">藏经阁 · 版权归作者所有 · <a href="../../../">回到首页</a></div></footer>
+</body>
+</html>

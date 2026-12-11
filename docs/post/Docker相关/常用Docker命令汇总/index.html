@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>常用Docker命令汇总 | 藏经阁</title>
+<meta name="description" content="常用Docker命令汇总：sh 启动docker服务 systemctl start docker 重启docker服务 systemctl restart docker 查看当前所有正在运行的容器 docker ps 查看当前所有容器包括正在运">
+<meta name="author" content="碳基长官">
+<link rel="canonical" href="https://xhqing.github.io/blog/post/Docker%E7%9B%B8%E5%85%B3/%E5%B8%B8%E7%94%A8Docker%E5%91%BD%E4%BB%A4%E6%B1%87%E6%80%BB/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="常用Docker命令汇总 | 藏经阁">
+<meta property="og:description" content="常用Docker命令汇总：sh 启动docker服务 systemctl start docker 重启docker服务 systemctl restart docker 查看当前所有正在运行的容器 docker ps 查看当前所有容器包括正在运">
+<meta property="og:url" content="https://xhqing.github.io/blog/post/Docker%E7%9B%B8%E5%85%B3/%E5%B8%B8%E7%94%A8Docker%E5%91%BD%E4%BB%A4%E6%B1%87%E6%80%BB/">
+<meta property="og:site_name" content="藏经阁">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../../assets/katex.css">
+<link rel="stylesheet" href="../../../assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "常用Docker命令汇总", "description": "常用Docker命令汇总：sh 启动docker服务 systemctl start docker 重启docker服务 systemctl restart docker 查看当前所有正在运行的容器 docker ps 查看当前所有容器包括正在运", "datePublished": "2022-10-31", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "碳基长官"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://xhqing.github.io/blog/post/Docker%E7%9B%B8%E5%85%B3/%E5%B8%B8%E7%94%A8Docker%E5%91%BD%E4%BB%A4%E6%B1%87%E6%80%BB/"}, "keywords": "Docker"}</script>
+</head>
+<body>
+<header class="site"><div class="wrap"><a href="../../../">藏经阁</a><span class="sub">碳基长官的技术笔记：交易机制、统计检验、机器学习与工程实践。公式与推导写全，结论</span></div></header>
+<main class="wrap">
+<h1>常用Docker命令汇总</h1>
+<div class="meta"><span>2022-10-31</span><span>关键词：Docker</span></div>
+<pre><code class="language-sh">## 启动docker服务
+systemctl start docker
+
+## 重启docker服务
+systemctl restart docker
+
+## 查看当前所有正在运行的容器
+docker ps
+
+## 查看当前所有容器(包括正在运行的和停止运行的容器)
+docker ps -a
+
+## 查看所有镜像
+docker images
+
+## 关闭正在运行的容器
+docker stop CONTAINER_NAME
+
+## 删除停止运行的容器
+docker rm CONTAINER_NAME
+
+## 删除镜像
+docker rmi IMAGE_NAME
+
+## 启动已停止运行的容器
+docker start CONTAINER_NAME
+
+## 重启正在运行的容器
+docker restart CONTAINER_NAME
+
+## 启动所有已停止的容器
+docker start $(docker ps -aq)
+
+## 提交容器生成镜像
+docker commit CONTAINER_NAME REPO:TAG  
+## 例：docker commit mypython
+</code></pre>
+<nav class="pager"><a href="%E6%A8%A1%E5%BC%8F%E8%AF%86%E5%88%AB%E4%B8%8E%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E6%95%B0%E6%8D%AE%E6%A0%87%E5%87%86%E5%8C%96%E4%B8%8E%E7%9A%AE%E5%B0%94%E5%AD%99%E7%9B%B8%E5%85%B3%E7%B3%BB%E6%95%B0/">← 数据标准化与皮尔孙相关系数</a><a href="Python%E7%9B%B8%E5%85%B3/%E6%9B%B4%E6%8D%A2Python-pip%E5%AE%89%E8%A3%85%E6%BA%90/"> 更换Python-pip安装源 →</a></nav>
+</main>
+<footer class="site"><div class="wrap">藏经阁 · 版权归作者所有 · <a href="../../../">回到首页</a></div></footer>
+</body>
+</html>

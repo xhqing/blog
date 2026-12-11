@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>删除Mac自带ABC输入法 | 藏经阁</title>
+<meta name="description" content="删除Mac自带ABC输入法：Mac自带的ABC输入法是不能在设置中通过直接按减号删除的，网上有的文章说关闭SIP系统就可以了，实践证明关闭SIP系统还是会保证com.apple.HIToolbox.plist文件的完整性。考虑其本质，操作系统保持系">
+<meta name="author" content="碳基长官">
+<link rel="canonical" href="https://xhqing.github.io/blog/post/%E9%AB%98%E6%95%88%E7%8E%87%E8%BD%AF%E4%BB%B6%E6%88%96%E6%96%B9%E6%B3%95/%E5%88%A0%E9%99%A4Mac%E8%87%AA%E5%B8%A6ABC%E8%BE%93%E5%85%A5%E6%B3%95/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="删除Mac自带ABC输入法 | 藏经阁">
+<meta property="og:description" content="删除Mac自带ABC输入法：Mac自带的ABC输入法是不能在设置中通过直接按减号删除的，网上有的文章说关闭SIP系统就可以了，实践证明关闭SIP系统还是会保证com.apple.HIToolbox.plist文件的完整性。考虑其本质，操作系统保持系">
+<meta property="og:url" content="https://xhqing.github.io/blog/post/%E9%AB%98%E6%95%88%E7%8E%87%E8%BD%AF%E4%BB%B6%E6%88%96%E6%96%B9%E6%B3%95/%E5%88%A0%E9%99%A4Mac%E8%87%AA%E5%B8%A6ABC%E8%BE%93%E5%85%A5%E6%B3%95/">
+<meta property="og:site_name" content="藏经阁">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../../assets/katex.css">
+<link rel="stylesheet" href="../../../assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "删除Mac自带ABC输入法", "description": "删除Mac自带ABC输入法：Mac自带的ABC输入法是不能在设置中通过直接按减号删除的，网上有的文章说关闭SIP系统就可以了，实践证明关闭SIP系统还是会保证com.apple.HIToolbox.plist文件的完整性。考虑其本质，操作系统保持系", "datePublished": "2022-02-22", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "碳基长官"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://xhqing.github.io/blog/post/%E9%AB%98%E6%95%88%E7%8E%87%E8%BD%AF%E4%BB%B6%E6%88%96%E6%96%B9%E6%B3%95/%E5%88%A0%E9%99%A4Mac%E8%87%AA%E5%B8%A6ABC%E8%BE%93%E5%85%A5%E6%B3%95/"}, "keywords": "Mac, 删除, ABC输入法"}</script>
+</head>
+<body>
+<header class="site"><div class="wrap"><a href="../../../">藏经阁</a><span class="sub">碳基长官的技术笔记：交易机制、统计检验、机器学习与工程实践。公式与推导写全，结论</span></div></header>
+<main class="wrap">
+<h1>删除Mac自带ABC输入法</h1>
+<div class="meta"><span>2022-02-22</span><span>关键词：Mac, 删除, ABC输入法</span></div>
+<p>Mac自带的ABC输入法是不能在设置中通过直接按减号删除的，网上有的文章说关闭SIP系统就可以了，实践证明关闭SIP系统还是会保证com.apple.HIToolbox.plist文件的完整性。考虑其本质，操作系统保持系统完整性其实就是在还原用户可能误操作的文件，既然如此，只要想办法不让操作系统修改用户操作的文件就好了。解决方法如下：</p>
+<p>1、复制这个文件到当前目录</p>
+<pre><code class="language-bash">cp ~/Library/Preferences/com.apple.HIToolbox.plist .
+</code></pre>
+<p>2.1、用Xcode打开刚才复制的com.apple.HIToolbox.plist文件，编辑com.apple.HIToolbox.plist文件（依次点开 <code>Root</code> -<code>AppleEnabledInputSources</code> ，会看到一列 item ，找到其中 <code>KeyboardLayout Name</code> 为 ABC 的那一列，将整列 item 删掉，然后 command + S 保存）</p>
+<p>2.2、如果不方便打开plist文件(早期版本的Mac可能安装不了Xcode)，可以使用Plist转换为Json的工具(比如：JSONPlistBuddy)，转为Json后找到<code>AppleEnabledInputSources</code>这个Key，然后删除这个Key下面的如下内容：</p>
+<pre><code class="language-bash">{
+      &quot;KeyboardLayout ID&quot; : 252,
+      &quot;KeyboardLayout Name&quot; : &quot;ABC&quot;,
+      &quot;InputSourceKind&quot; : &quot;Keyboard Layout&quot;
+    }
+</code></pre>
+<p>删除以上内容后先保存成Json文件，然后把之前的com.apple.HIToolbox.plist文件删掉，再把这个Json文件改名为<code>com.apple.HIToolbox.plist</code></p>
+<p><strong>3、找到刚才修改(或由Json生成的)好的com.apple.HIToolbox.plist文件，鼠标右键，点击get info，当前用户权限更改为“read-only”并勾选上“Locked”</strong></p>
+<p><strong>4、查看文件权限是否修改成功</strong></p>
+<pre><code class="language-bash">ls -l com.apple.HIToolbox.plist
+</code></pre>
+<p>显示-r--------.....都只是可读权限就是修改成功了。</p>
+<p>5、执行如下命令进行替换</p>
+<pre><code class="language-bash">rm ~/Library/Preferences/com.apple.HIToolbox.plist &amp;&amp; cp ./com.apple.HIToolbox.plist ~/Library/Preferences/ 
+</code></pre>
+<p>注意这里不能直接cp，不会覆盖，要先rm删除原文件。</p>
+<p>7、重启Mac</p>
+<nav class="pager"><a href="%E6%A8%A1%E5%BC%8F%E8%AF%86%E5%88%AB%E4%B8%8E%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E6%B7%B1%E5%85%A5%E7%90%86%E8%A7%A3Logistic-Loss%E4%B8%8E%E5%9B%9E%E5%BD%92%E6%A0%91/">← 深入理解Logistic-Loss与回归树</a><a href="%E6%A8%A1%E5%BC%8F%E8%AF%86%E5%88%AB%E4%B8%8E%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E5%8C%96%E6%A0%87%E5%87%86%E5%8C%96%E5%BD%92%E4%B8%80%E5%8C%96/"> 数据中心化标准化归一化 →</a></nav>
+</main>
+<footer class="site"><div class="wrap">藏经阁 · 版权归作者所有 · <a href="../../../">回到首页</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A-Gentle-Introduction-to-Gradient-Boosting | 藏经阁</title>
+<meta name="description" content="A-Gentle-Introduction-to-Gradient-Boosting：Gradient Boosting !image-20220910144236973img/image-20220910144236973.png Outline of the Tutorial !image-20220">
+<meta name="author" content="碳基长官">
+<link rel="canonical" href="https://xhqing.github.io/blog/post/%E6%A8%A1%E5%BC%8F%E8%AF%86%E5%88%AB%E4%B8%8E%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/A-Gentle-Introduction-to-Gradient-Boosting/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A-Gentle-Introduction-to-Gradient-Boosting | 藏经阁">
+<meta property="og:description" content="A-Gentle-Introduction-to-Gradient-Boosting：Gradient Boosting !image-20220910144236973img/image-20220910144236973.png Outline of the Tutorial !image-20220">
+<meta property="og:url" content="https://xhqing.github.io/blog/post/%E6%A8%A1%E5%BC%8F%E8%AF%86%E5%88%AB%E4%B8%8E%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/A-Gentle-Introduction-to-Gradient-Boosting/">
+<meta property="og:site_name" content="藏经阁">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../../assets/katex.css">
+<link rel="stylesheet" href="../../../assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "A-Gentle-Introduction-to-Gradient-Boosting", "description": "A-Gentle-Introduction-to-Gradient-Boosting：Gradient Boosting !image-20220910144236973img/image-20220910144236973.png Outline of the Tutorial !image-20220", "datePublished": "2022-09-10", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "碳基长官"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://xhqing.github.io/blog/post/%E6%A8%A1%E5%BC%8F%E8%AF%86%E5%88%AB%E4%B8%8E%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/A-Gentle-Introduction-to-Gradient-Boosting/"}, "keywords": "Gradient Boosting"}</script>
+</head>
+<body>
+<header class="site"><div class="wrap"><a href="../../../">藏经阁</a><span class="sub">碳基长官的技术笔记：交易机制、统计检验、机器学习与工程实践。公式与推导写全，结论</span></div></header>
+<main class="wrap">
+<h1>A-Gentle-Introduction-to-Gradient-Boosting</h1>
+<div class="meta"><span>2022-09-10</span><span>关键词：Gradient Boosting</span></div>
+<h2 id="gradient-boosting">Gradient Boosting</h2>
+<p><img alt="image-20220910144236973" src="../img/image-20220910144236973.png"></p>
+<h2 id="outline-of-the-tutorial">Outline of the Tutorial</h2>
+<p><img alt="image-20220910213149876" src="../img/image-20220910213149876.png"></p>
+<p><img alt="image-20220910213243183" src="../img/image-20220910213243183.png"></p>
+<h2 id="what-is-gradient-boosting">What is Gradient Boosting</h2>
+<p><img alt="image-20220910144911309" src="../img/image-20220910144911309.png">
+<img alt="image-20220910145235869" src="../img/image-20220910145235869.png">
+<img alt="image-20220910162127519" src="../img/image-20220910162127519.png"></p>
+<p><img alt="image-20220910153234307" src="../img/image-20220910153234307.png">
+<img alt="image-20220910153434675" src="../img/image-20220910153434675.png"></p>
+<h2 id="a-brief-history-of-gradient-boosting">A Brief History of Gradient Boosting</h2>
+<p><img alt="image-20220910153756170" src="../img/image-20220910153756170.png"></p>
+<h2 id="gradient-boosting-for-regression">Gradient Boosting for Regression</h2>
+<p><img alt="image-20220910154032170" src="../img/image-20220910154032170.png">
+<img alt="image-20220910154219638" src="../img/image-20220910154219638.png">
+<img alt="image-20220910154343475" src="../img/image-20220910154343475.png">
+<img alt="image-20220910154447423" src="../img/image-20220910154447423.png">
+<img alt="image-20220910154622802" src="../img/image-20220910154622802.png">
+<img alt="image-20220910154825674" src="../img/image-20220910154825674.png"></p>
+<p><img alt="image-20220910155125171" src="../img/image-20220910155125171.png"></p>
+<center><big><font color=blue>Figure:</font> <b>Gradient Descent.</b></big></center>
+
+<center><b>Source:</b> <a href="http://en.wikipedia.org/wiki/Gradient_descent">http://en.wikipedia.org/wiki/Gradient_descent</a></center>
+
+<p><img alt="image-20220910155308559" src="../img/image-20220910155308559.png">
+<img alt="image-20220910155457314" src="../img/image-20220910155457314.png">
+<img alt="image-20220910155627893" src="../img/image-20220910155627893.png"></p>
+<p><img alt="image-20220910155828254" src="../img/image-20220910155828254.png"></p>
+<p><img alt="image-20220910155933323" src="../img/image-20220910155933323.png">
+<img alt="image-20220910160225832" src="../img/image-20220910160225832.png">
+<img alt="image-20220910160347929" src="../img/image-20220910160347929.png"></p>
+<p><img alt="image-20220910160500572" src="../img/image-20220910160500572.png"></p>
+<p><img alt="image-20220910160615831" src="../img/image-20220910160615831.png"></p>
+<p><img alt="image-20220910160735366" src="../img/image-20220910160735366.png"></p>
+<p><img alt="image-20220910160856818" src="../img/image-20220910160856818.png">
+<img alt="image-20220910162820751" src="../img/image-20220910162820751.png"></p>
+<p><img alt="image-20220910162930597" src="../img/image-20220910162930597.png"></p>
+<h2 id="gradient-boosting-for-classification">Gradient Boosting for Classification</h2>
+<p><img alt="image-20220910195045968" src="../img/image-20220910195045968.png"></p>
+<center><b>Data Set: <a href="http://archive.ics.uci.edu/ml/datasets/Letter+Recognition">http://archive.ics.uci.edu/ml/datasets/Letter+Recognition</a></b></center>
+
+<p><img alt="image-20220910195709892" src="../img/image-20220910195709892.png"></p>
+<p><img alt="image-20220910200001912" src="../img/image-20220910200001912.png">
+<img alt="image-20220910200246561" src="../img/image-20220910200246561.png"></p>
+<p><img alt="image-20220910200617664" src="../img/image-20220910200617664.png"></p>
+<p><img alt="image-20220910200727215" src="../img/image-20220910200727215.png"></p>
+<p><img alt="image-20220910200817928" src="../img/image-20220910200817928.png"></p>
+<p><img alt="image-20220910201122016" src="../img/image-20220910201122016.png"></p>
+<p><img alt="image-20220910202616824" src="../img/image-20220910202616824.png"></p>
+<p><img alt="image-20220910201357453" src="../img/image-20220910201357453.png"></p>
+<p><img alt="image-20220910201518504" src="../img/image-20220910201518504.png"></p>
+<p><img alt="image-20220910201623134" src="../img/image-20220910201623134.png"></p>
+<p><img alt="image-20220910201737555" src="../img/image-20220910201737555.png"></p>
+<p><img alt="image-20220910201837136" src="../img/image-20220910201837136.png"></p>
+<p><img alt="image-20220910202013131" src="../img/image-20220910202013131.png"></p>
+<p><img alt="image-20220910202059158" src="../img/image-20220910202059158.png"></p>
+<p><img alt="image-20220910202228116" src="../img/image-20220910202228116.png"></p>
+<p><img alt="image-20220910202338824" src="../img/image-20220910202338824.png"></p>
+<p><img alt="image-20220910202431260" src="../img/image-20220910202431260.png"></p>
+<center><b><font size=5 color=blue>Gradient Boosting for Regression: Review</font></b></center>
+
+<p><img alt="image-20220910202900272" src="../img/image-20220910202900272.png"></p>
+<p><img alt="image-20220910203347330" src="../img/image-20220910203347330.png"></p>
+<p><img alt="image-20220910203623250" src="../img/image-20220910203623250.png"></p>
+<p><img alt="image-20220910203843171" src="../img/image-20220910203843171.png"></p>
+<p><img alt="image-20220910203947389" src="../img/image-20220910203947389.png"></p>
+<p><img alt="image-20220910204150130" src="../img/image-20220910204150130.png"></p>
+<p><img alt="image-20220910204237246" src="../img/image-20220910204237246.png"></p>
+<p><img alt="image-20220910204329693" src="../img/image-20220910204329693.png"></p>
+<p><img alt="image-20220910204430128" src="../img/image-20220910204430128.png"></p>
+<p><img alt="image-20220910204636258" src="../img/image-20220910204636258.png"></p>
+<p><img alt="image-20220910204736524" src="../img/image-20220910204736524.png"></p>
+<h2 id="references">References</h2>
+<p><img alt="image-20220910204938726" src="../img/image-20220910204938726.png">
+<img alt="image-20220910205026111" src="../img/image-20220910205026111.png"></p>
+<nav class="pager"><a href="Python%E7%9B%B8%E5%85%B3/%E5%A4%AA%E6%9E%81-%E6%8F%90%E9%AB%98%E8%AE%A1%E7%AE%97%E5%AF%86%E9%9B%86%E5%9E%8BPython%E4%BB%A3%E7%A0%81%E8%BF%90%E8%A1%8C%E9%80%9F%E5%BA%A6/">← 太极-提高计算密集型Python代码运行速度</a><a href="%E9%9A%90%E7%A7%81%E8%AE%A1%E7%AE%97%E4%B8%8E%E8%81%94%E9%82%A6%E5%AD%A6%E4%B9%A0/%E8%81%94%E9%82%A6%E5%AD%A6%E4%B9%A0%E4%B8%8E%E5%AE%89%E5%85%A8%E5%A4%9A%E6%96%B9%E8%AE%A1%E7%AE%97/"> 联邦学习与安全多方计算 →</a></nav>
+</main>
+<footer class="site"><div class="wrap">藏经阁 · 版权归作者所有 · <a href="../../../">回到首页</a></div></footer>
+</body>
+</html>
