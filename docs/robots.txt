@@ -11,4 +11,4 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
-Sitemap: https://xhqing.github.io/blog/sitemap.xml
+Sitemap: https://carboncmdr.github.io/blog/sitemap.xml

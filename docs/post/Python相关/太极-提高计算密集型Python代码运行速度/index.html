@@ -6,16 +6,16 @@
 <title>太极-提高计算密集型Python代码运行速度 | 藏经阁</title>
 <meta name="description" content="太极-提高计算密集型Python代码运行速度：What is Taichi Taichi github repo: https://github.com/taichi-dev/taichi Official docs: https://www.taichi-lang">
 <meta name="author" content="碳基长官">
-<link rel="canonical" href="https://xhqing.github.io/blog/post/Python%E7%9B%B8%E5%85%B3/%E5%A4%AA%E6%9E%81-%E6%8F%90%E9%AB%98%E8%AE%A1%E7%AE%97%E5%AF%86%E9%9B%86%E5%9E%8BPython%E4%BB%A3%E7%A0%81%E8%BF%90%E8%A1%8C%E9%80%9F%E5%BA%A6/">
+<link rel="canonical" href="https://carboncmdr.github.io/blog/post/Python%E7%9B%B8%E5%85%B3/%E5%A4%AA%E6%9E%81-%E6%8F%90%E9%AB%98%E8%AE%A1%E7%AE%97%E5%AF%86%E9%9B%86%E5%9E%8BPython%E4%BB%A3%E7%A0%81%E8%BF%90%E8%A1%8C%E9%80%9F%E5%BA%A6/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="太极-提高计算密集型Python代码运行速度 | 藏经阁">
 <meta property="og:description" content="太极-提高计算密集型Python代码运行速度：What is Taichi Taichi github repo: https://github.com/taichi-dev/taichi Official docs: https://www.taichi-lang">
-<meta property="og:url" content="https://xhqing.github.io/blog/post/Python%E7%9B%B8%E5%85%B3/%E5%A4%AA%E6%9E%81-%E6%8F%90%E9%AB%98%E8%AE%A1%E7%AE%97%E5%AF%86%E9%9B%86%E5%9E%8BPython%E4%BB%A3%E7%A0%81%E8%BF%90%E8%A1%8C%E9%80%9F%E5%BA%A6/">
+<meta property="og:url" content="https://carboncmdr.github.io/blog/post/Python%E7%9B%B8%E5%85%B3/%E5%A4%AA%E6%9E%81-%E6%8F%90%E9%AB%98%E8%AE%A1%E7%AE%97%E5%AF%86%E9%9B%86%E5%9E%8BPython%E4%BB%A3%E7%A0%81%E8%BF%90%E8%A1%8C%E9%80%9F%E5%BA%A6/">
 <meta property="og:site_name" content="藏经阁">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../../../assets/katex.css">
 <link rel="stylesheet" href="../../../assets/site.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "太极-提高计算密集型Python代码运行速度", "description": "太极-提高计算密集型Python代码运行速度：What is Taichi Taichi github repo: https://github.com/taichi-dev/taichi Official docs: https://www.taichi-lang", "datePublished": "2022-09-26", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "碳基长官"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://xhqing.github.io/blog/post/Python%E7%9B%B8%E5%85%B3/%E5%A4%AA%E6%9E%81-%E6%8F%90%E9%AB%98%E8%AE%A1%E7%AE%97%E5%AF%86%E9%9B%86%E5%9E%8BPython%E4%BB%A3%E7%A0%81%E8%BF%90%E8%A1%8C%E9%80%9F%E5%BA%A6/"}, "keywords": "taichi, Python, compute-intensive, parallel"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "太极-提高计算密集型Python代码运行速度", "description": "太极-提高计算密集型Python代码运行速度：What is Taichi Taichi github repo: https://github.com/taichi-dev/taichi Official docs: https://www.taichi-lang", "datePublished": "2022-09-26", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "碳基长官"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://carboncmdr.github.io/blog/post/Python%E7%9B%B8%E5%85%B3/%E5%A4%AA%E6%9E%81-%E6%8F%90%E9%AB%98%E8%AE%A1%E7%AE%97%E5%AF%86%E9%9B%86%E5%9E%8BPython%E4%BB%A3%E7%A0%81%E8%BF%90%E8%A1%8C%E9%80%9F%E5%BA%A6/"}, "keywords": "taichi, Python, compute-intensive, parallel"}</script>
 </head>
 <body>
 <header class="site"><div class="wrap"><a href="../../../">藏经阁</a><span class="sub">碳基长官的技术笔记：交易机制、统计检验、机器学习与工程实践。公式与推导写全，结论</span></div></header>

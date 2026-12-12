@@ -33,7 +33,7 @@ from pathlib import Path
 DOCS = Path("docs")
 POSTS = DOCS / "post"
 
-SOURCE_REPO = "https://github.com/xhqing/social-agent.git"
+SOURCE_REPO = "https://github.com/carboncmdr/social-agent.git"
 SOURCE_PATH = "docs/articles"          # 源仓库里文章的目录
 DEFAULT_CATEGORY = "方法与实战"
 # 发布白名单：只有列在这里的稿子才会进博客。
