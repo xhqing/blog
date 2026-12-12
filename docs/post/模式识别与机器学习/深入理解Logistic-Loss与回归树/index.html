@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>深入理解Logistic-Loss与回归树 | 藏经阁</title>
+<title>深入理解Logistic-Loss与回归树 | 碳基長官の藏经阁</title>
 <meta name="description" content="Logistic Function与Logistic Regression Logistic Function最常见的定义形式如下： P(x) = \frac{1}{1+e^{-x}} \tag{1} 其中x\in \R，P(x)\in \">
-<meta name="author" content="碳基长官">
+<meta name="author" content="碳基長官">
 <link rel="canonical" href="https://carboncmdr.github.io/blog/post/%E6%A8%A1%E5%BC%8F%E8%AF%86%E5%88%AB%E4%B8%8E%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E6%B7%B1%E5%85%A5%E7%90%86%E8%A7%A3Logistic-Loss%E4%B8%8E%E5%9B%9E%E5%BD%92%E6%A0%91/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="深入理解Logistic-Loss与回归树 | 藏经阁">
+<meta property="og:title" content="深入理解Logistic-Loss与回归树 | 碳基長官の藏经阁">
 <meta property="og:description" content="Logistic Function与Logistic Regression Logistic Function最常见的定义形式如下： P(x) = \frac{1}{1+e^{-x}} \tag{1} 其中x\in \R，P(x)\in \">
 <meta property="og:url" content="https://carboncmdr.github.io/blog/post/%E6%A8%A1%E5%BC%8F%E8%AF%86%E5%88%AB%E4%B8%8E%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E6%B7%B1%E5%85%A5%E7%90%86%E8%A7%A3Logistic-Loss%E4%B8%8E%E5%9B%9E%E5%BD%92%E6%A0%91/">
-<meta property="og:site_name" content="藏经阁">
+<meta property="og:site_name" content="碳基長官の藏经阁">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../../../assets/katex.css">
 <link rel="stylesheet" href="../../../assets/site.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "深入理解Logistic-Loss与回归树", "description": "Logistic Function与Logistic Regression Logistic Function最常见的定义形式如下： P(x) = \\frac{1}{1+e^{-x}} \\tag{1} 其中x\\in \\R，P(x)\\in \\", "datePublished": "2022-05-19", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "碳基长官"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://carboncmdr.github.io/blog/post/%E6%A8%A1%E5%BC%8F%E8%AF%86%E5%88%AB%E4%B8%8E%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E6%B7%B1%E5%85%A5%E7%90%86%E8%A7%A3Logistic-Loss%E4%B8%8E%E5%9B%9E%E5%BD%92%E6%A0%91/"}, "keywords": "机器学习, 数据挖掘, logistic函数, 逻辑回归, 回归树"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "深入理解Logistic-Loss与回归树", "description": "Logistic Function与Logistic Regression Logistic Function最常见的定义形式如下： P(x) = \\frac{1}{1+e^{-x}} \\tag{1} 其中x\\in \\R，P(x)\\in \\", "datePublished": "2022-05-19", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "碳基長官"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://carboncmdr.github.io/blog/post/%E6%A8%A1%E5%BC%8F%E8%AF%86%E5%88%AB%E4%B8%8E%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E6%B7%B1%E5%85%A5%E7%90%86%E8%A7%A3Logistic-Loss%E4%B8%8E%E5%9B%9E%E5%BD%92%E6%A0%91/"}, "keywords": "机器学习, 数据挖掘, logistic函数, 逻辑回归, 回归树"}</script>
 </head>
 <body>
 <header class="site-header"><div class="wrap">
-  <a class="brand" href="../../../">藏经阁</a>
-  <p class="tagline">碳基长官的技术笔记 · 公式与推导写全，结论给边界</p>
+  <a class="brand" href="../../../">碳基長官の藏经阁</a>
+  <p class="tagline">量化交易 · 统计检验 · 机器学习</p>
 </div></header>
 <main class="wrap">
 <article>
@@ -145,7 +145,7 @@ f(\boldsymbol x_i) &amp;= \sum_{m=1}^{M}f(\boldsymbol x_i | \boldsymbol x_i \in 
 </article>
 </main>
 <footer class="site-footer"><div class="wrap">
-  <p>藏经阁 · 碳基长官 · 版权归作者所有</p>
+  <p>碳基長官 · 版权归作者所有</p>
   <p><a href="../../../">首页</a> · <a href="../../../sitemap.xml">站点地图</a> · <a href="../../../feed.xml">RSS</a></p>
 </div></footer>
 </body>

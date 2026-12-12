@@ -36,9 +36,9 @@ POSTS = DOCS / "post"
 SITE = "https://carboncmdr.github.io/blog"       # 站点根（改域名时只改这一行）
 SITE_PATH = "/blog"                           # 部署子路径，首页旧链接跳转用
 CATEGORY_ORDER = ["复利与交易", "Statistics", "模式识别与机器学习"]  # 首页分类排序，未列的按名称排后面
-SITE_TITLE = "藏经阁"
-SITE_DESC = "碳基长官的技术笔记：交易机制、统计检验、机器学习与工程实践。公式与推导写全，结论给边界。"
-AUTHOR = "碳基长官"
+SITE_TITLE = "碳基長官の藏经阁"
+SITE_DESC = "碳基長官の藏经阁：量化交易、统计检验、机器学习与工程实践的技术笔记。"
+AUTHOR = "碳基長官"
 KATEX_BIN = ROOT / "tmp" / "node" / "node_modules" / ".bin" / "katex"
 MATH_RENDERER = ROOT / "scripts" / "render_math.js"
 
@@ -53,7 +53,7 @@ INLINE_MATH = re.compile(r"(?<!\\)\$(?!\$)([^$\n]{1,200}?)(?<!\\)\$(?!\$)")
 CJK = re.compile(r"[\u4e00-\u9fff]")
 FENCE = re.compile(r"^\s*(```|~~~)")
 
-SITE_TAG = "碳基长官的技术笔记 · 公式与推导写全，结论给边界"
+SITE_TAGLINE = "量化交易 · 统计检验 · 机器学习"
 
 CSS = """
 :root{
@@ -168,13 +168,13 @@ PAGE_TMPL = Template("""<!DOCTYPE html>
 <body>
 <header class="site-header"><div class="wrap">
   <a class="brand" href="{{ root }}">{{ site_title }}</a>
-  <p class="tagline">{{ site_tag }}</p>
+  <p class="tagline">{{ site_tagline }}</p>
 </div></header>
 <main class="wrap">
 {{ body | safe }}
 </main>
 <footer class="site-footer"><div class="wrap">
-  <p>{{ site_title }} · {{ author }} · 版权归作者所有</p>
+  <p>{{ author }} · 版权归作者所有</p>
   <p><a href="{{ root }}">首页</a> · <a href="{{ root }}sitemap.xml">站点地图</a> · <a href="{{ root }}feed.xml">RSS</a></p>
 </div></footer>
 </body>
@@ -396,7 +396,7 @@ def build_post(post: Post, all_posts: list[Post], check: bool) -> list[str]:
         og_type="article",
         root="../../../",
         site_title=SITE_TITLE,
-        site_tag=SITE_TAG,
+        site_tagline=SITE_TAGLINE,
         body=body,
         jsonld=jsonld,
     )
@@ -415,7 +415,7 @@ def build_index(posts: list[Post], check: bool) -> None:
     cats = sorted(groups, key=lambda c: (order.get(c, 999), c))
     blocks: list[str] = [
         '<div class="intro">'
-        '<p>交易机制、统计检验、机器学习与工程实践。公式与推导写全，结论给边界。</p>'
+        '<p>量化交易、统计检验、机器学习与工程实践。</p>'
         f'<p class="count-line">共 {len(posts)} 篇 · 按分类排列</p>'
         "</div>"
     ]
@@ -454,7 +454,7 @@ def build_index(posts: list[Post], check: bool) -> None:
         og_type="website",
         root="",
         site_title=SITE_TITLE,
-        site_tag=SITE_TAG,
+        site_tagline=SITE_TAGLINE,
         body="".join(blocks) + redirect,
         jsonld=jsonld,
     )

@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>数据标准化与皮尔孙相关系数 | 藏经阁</title>
+<title>数据标准化与皮尔孙相关系数 | 碳基長官の藏经阁</title>
 <meta name="description" content="数据标准化的定义 设随机变量X服从均值为\mu，标准差为\sigma的某种分布，对总体X进行标准化定义为： X' = \frac{X-\mu}{\sigma} 设X_i为总体X下的样本，对样本X_i进行数据标准化定义为： X_i' = \f">
-<meta name="author" content="碳基长官">
+<meta name="author" content="碳基長官">
 <link rel="canonical" href="https://carboncmdr.github.io/blog/post/%E6%A8%A1%E5%BC%8F%E8%AF%86%E5%88%AB%E4%B8%8E%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E6%95%B0%E6%8D%AE%E6%A0%87%E5%87%86%E5%8C%96%E4%B8%8E%E7%9A%AE%E5%B0%94%E5%AD%99%E7%9B%B8%E5%85%B3%E7%B3%BB%E6%95%B0/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="数据标准化与皮尔孙相关系数 | 藏经阁">
+<meta property="og:title" content="数据标准化与皮尔孙相关系数 | 碳基長官の藏经阁">
 <meta property="og:description" content="数据标准化的定义 设随机变量X服从均值为\mu，标准差为\sigma的某种分布，对总体X进行标准化定义为： X' = \frac{X-\mu}{\sigma} 设X_i为总体X下的样本，对样本X_i进行数据标准化定义为： X_i' = \f">
 <meta property="og:url" content="https://carboncmdr.github.io/blog/post/%E6%A8%A1%E5%BC%8F%E8%AF%86%E5%88%AB%E4%B8%8E%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E6%95%B0%E6%8D%AE%E6%A0%87%E5%87%86%E5%8C%96%E4%B8%8E%E7%9A%AE%E5%B0%94%E5%AD%99%E7%9B%B8%E5%85%B3%E7%B3%BB%E6%95%B0/">
-<meta property="og:site_name" content="藏经阁">
+<meta property="og:site_name" content="碳基長官の藏经阁">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../../../assets/katex.css">
 <link rel="stylesheet" href="../../../assets/site.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "数据标准化与皮尔孙相关系数", "description": "数据标准化的定义 设随机变量X服从均值为\\mu，标准差为\\sigma的某种分布，对总体X进行标准化定义为： X' = \\frac{X-\\mu}{\\sigma} 设X_i为总体X下的样本，对样本X_i进行数据标准化定义为： X_i' = \\f", "datePublished": "2023-03-06", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "碳基长官"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://carboncmdr.github.io/blog/post/%E6%A8%A1%E5%BC%8F%E8%AF%86%E5%88%AB%E4%B8%8E%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E6%95%B0%E6%8D%AE%E6%A0%87%E5%87%86%E5%8C%96%E4%B8%8E%E7%9A%AE%E5%B0%94%E5%AD%99%E7%9B%B8%E5%85%B3%E7%B3%BB%E6%95%B0/"}, "keywords": "皮尔孙相关系数, 数据标准化"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "数据标准化与皮尔孙相关系数", "description": "数据标准化的定义 设随机变量X服从均值为\\mu，标准差为\\sigma的某种分布，对总体X进行标准化定义为： X' = \\frac{X-\\mu}{\\sigma} 设X_i为总体X下的样本，对样本X_i进行数据标准化定义为： X_i' = \\f", "datePublished": "2023-03-06", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "碳基長官"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://carboncmdr.github.io/blog/post/%E6%A8%A1%E5%BC%8F%E8%AF%86%E5%88%AB%E4%B8%8E%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E6%95%B0%E6%8D%AE%E6%A0%87%E5%87%86%E5%8C%96%E4%B8%8E%E7%9A%AE%E5%B0%94%E5%AD%99%E7%9B%B8%E5%85%B3%E7%B3%BB%E6%95%B0/"}, "keywords": "皮尔孙相关系数, 数据标准化"}</script>
 </head>
 <body>
 <header class="site-header"><div class="wrap">
-  <a class="brand" href="../../../">藏经阁</a>
-  <p class="tagline">碳基长官的技术笔记 · 公式与推导写全，结论给边界</p>
+  <a class="brand" href="../../../">碳基長官の藏经阁</a>
+  <p class="tagline">量化交易 · 统计检验 · 机器学习</p>
 </div></header>
 <main class="wrap">
 <article>
@@ -213,7 +213,7 @@ M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 </article>
 </main>
 <footer class="site-footer"><div class="wrap">
-  <p>藏经阁 · 碳基长官 · 版权归作者所有</p>
+  <p>碳基長官 · 版权归作者所有</p>
   <p><a href="../../../">首页</a> · <a href="../../../sitemap.xml">站点地图</a> · <a href="../../../feed.xml">RSS</a></p>
 </div></footer>
 </body>

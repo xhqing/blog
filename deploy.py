@@ -1,4 +1,4 @@
-"""藏经阁（docsify 博客）的构建步骤。
+"""碳基長官の藏经阁 的构建步骤。
 
 `docs/post/` 就是文章本体，本脚本只做三件事：
 
@@ -121,7 +121,7 @@ def render_sidebar() -> str:
 
 
 def render_readme() -> str:
-    lines = ["# 藏经阁", "", " - **Repo Address**: https://github.com/carboncmdr/blog/"]
+    lines = ["# 碳基長官の藏经阁", "", " - **Repo Address**: https://github.com/carboncmdr/blog/"]
     return "\n".join(lines + render_entries() + render_fixed_entries()) + "\n"
 
 
@@ -366,7 +366,7 @@ def build(check_only: bool = False) -> int:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="藏经阁构建步骤")
+    parser = argparse.ArgumentParser(description="碳基長官の藏经阁 构建步骤")
     parser.add_argument("--check", action="store_true", help="只检查格式，不写文件")
     args = parser.parse_args()
     if not POSTS.is_dir():
