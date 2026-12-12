@@ -55,6 +55,15 @@ FENCE = re.compile(r"^\s*(```|~~~)")
 
 SITE_TAGLINE = "量化交易 · 统计检验 · 机器学习"
 
+# 站点图标：深色圆角底 + 亮色六边形（碳环）+ 中心圆点。纯 SVG，16px 下轮廓仍清晰。
+FAVICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<rect width="64" height="64" rx="14" fill="#0d1117"/>
+<path d="M32 10 L51 21 L51 43 L32 54 L13 43 L13 21 Z" fill="none" stroke="#58a6ff" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="5.5" fill="#58a6ff"/>
+</svg>
+"""
+
+
 CSS = """
 :root{
   --bg:#0d1117;--surface:#161b22;--surface2:#1c2128;--border:#30363d;
@@ -161,6 +170,7 @@ PAGE_TMPL = Template("""<!DOCTYPE html>
 <meta property="og:url" content="{{ canonical }}">
 <meta property="og:site_name" content="{{ site_title }}">
 <meta name="twitter:card" content="summary">
+<link rel="icon" href="{{ root }}favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{{ root }}assets/katex.css">
 <link rel="stylesheet" href="{{ root }}assets/site.css">
 {% if jsonld %}<script type="application/ld+json">{{ jsonld | safe }}</script>{% endif %}
@@ -536,6 +546,7 @@ def build_assets(check: bool) -> None:
         return
     assets = DOCS / "assets"
     assets.mkdir(exist_ok=True)
+    (DOCS / "favicon.svg").write_text(FAVICON.strip() + "\n", encoding="utf-8")
     (assets / "site.css").write_text(CSS.strip() + "\n", encoding="utf-8")
     src = ROOT / "tmp" / "node" / "node_modules" / "katex" / "dist" / "katex.min.css"
     if src.exists():
