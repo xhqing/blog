@@ -4,25 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>关于数据正态化 | 藏经阁</title>
-<meta name="description" content="关于数据正态化：从常见的数据预处理方法post/模式识别与机器学习/常见的数据预处理方法.md中关于数据标准化的讨论知道，只有在数据本来就服从正态分布的情况下标准化处理后的数据才服从标准正态分布，但是绝大部分情况下实际生产中的原始数据不">
+<meta name="description" content="从常见的数据预处理方法中关于数据标准化的讨论知道，只有在数据本来就服从正态分布的情况下标准化处理后的数据才服从标准正态分布，但是绝大部分情况下实际生产中的原始数据不仅不会服从正态分布并且分布还很可能是完全未知的，那么是否有办法对数据进行适当">
 <meta name="author" content="碳基长官">
 <link rel="canonical" href="https://carboncmdr.github.io/blog/post/%E6%A8%A1%E5%BC%8F%E8%AF%86%E5%88%AB%E4%B8%8E%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E5%85%B3%E4%BA%8E%E6%95%B0%E6%8D%AE%E6%AD%A3%E6%80%81%E5%8C%96/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="关于数据正态化 | 藏经阁">
-<meta property="og:description" content="关于数据正态化：从常见的数据预处理方法post/模式识别与机器学习/常见的数据预处理方法.md中关于数据标准化的讨论知道，只有在数据本来就服从正态分布的情况下标准化处理后的数据才服从标准正态分布，但是绝大部分情况下实际生产中的原始数据不">
+<meta property="og:description" content="从常见的数据预处理方法中关于数据标准化的讨论知道，只有在数据本来就服从正态分布的情况下标准化处理后的数据才服从标准正态分布，但是绝大部分情况下实际生产中的原始数据不仅不会服从正态分布并且分布还很可能是完全未知的，那么是否有办法对数据进行适当">
 <meta property="og:url" content="https://carboncmdr.github.io/blog/post/%E6%A8%A1%E5%BC%8F%E8%AF%86%E5%88%AB%E4%B8%8E%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E5%85%B3%E4%BA%8E%E6%95%B0%E6%8D%AE%E6%AD%A3%E6%80%81%E5%8C%96/">
 <meta property="og:site_name" content="藏经阁">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../../../assets/katex.css">
 <link rel="stylesheet" href="../../../assets/site.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "关于数据正态化", "description": "关于数据正态化：从常见的数据预处理方法post/模式识别与机器学习/常见的数据预处理方法.md中关于数据标准化的讨论知道，只有在数据本来就服从正态分布的情况下标准化处理后的数据才服从标准正态分布，但是绝大部分情况下实际生产中的原始数据不", "datePublished": "2022-08-22", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "碳基长官"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://carboncmdr.github.io/blog/post/%E6%A8%A1%E5%BC%8F%E8%AF%86%E5%88%AB%E4%B8%8E%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E5%85%B3%E4%BA%8E%E6%95%B0%E6%8D%AE%E6%AD%A3%E6%80%81%E5%8C%96/"}, "keywords": "数据挖掘, 数据预处理, 数据正态化, Box-Cox 变换, 正态性检验"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "关于数据正态化", "description": "从常见的数据预处理方法中关于数据标准化的讨论知道，只有在数据本来就服从正态分布的情况下标准化处理后的数据才服从标准正态分布，但是绝大部分情况下实际生产中的原始数据不仅不会服从正态分布并且分布还很可能是完全未知的，那么是否有办法对数据进行适当", "datePublished": "2022-08-22", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "碳基长官"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://carboncmdr.github.io/blog/post/%E6%A8%A1%E5%BC%8F%E8%AF%86%E5%88%AB%E4%B8%8E%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E5%85%B3%E4%BA%8E%E6%95%B0%E6%8D%AE%E6%AD%A3%E6%80%81%E5%8C%96/"}, "keywords": "数据挖掘, 数据预处理, 数据正态化, Box-Cox 变换, 正态性检验"}</script>
 </head>
 <body>
-<header class="site"><div class="wrap"><a href="../../../">藏经阁</a><span class="sub">碳基长官的技术笔记：交易机制、统计检验、机器学习与工程实践。公式与推导写全，结论</span></div></header>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="../../../">藏经阁</a>
+  <p class="tagline">碳基长官的技术笔记 · 公式与推导写全，结论给边界</p>
+</div></header>
 <main class="wrap">
-<h1>关于数据正态化</h1>
-<div class="meta"><span>2022-08-22</span><span>关键词：数据挖掘, 数据预处理, 数据正态化, Box-Cox 变换, 正态性检验</span></div>
-<p>从<a href="../post/模式识别与机器学习/常见的数据预处理方法/"><em>常见的数据预处理方法</em></a>中关于数据标准化的讨论知道，只有在数据本来就服从正态分布的情况下标准化处理后的数据才服从标准正态分布，但是绝大部分情况下实际生产中的原始数据不仅不会服从正态分布并且分布还很可能是完全未知的，那么是否有办法对数据进行适当处理使得处理后的数据能够近似服从正态分布呢？</p>
+<article>
+<div class="article-meta"><a class="chip" href="../../../">模式识别与机器学习</a><span class="dot">·</span><time>2022-08-22</time><span class="dot">·</span><span class="read">约 8 分钟</span></div>
+<h1 class="article-title">关于数据正态化</h1>
+<div class="content"><p>从<a href="../post/模式识别与机器学习/常见的数据预处理方法/"><em>常见的数据预处理方法</em></a>中关于数据标准化的讨论知道，只有在数据本来就服从正态分布的情况下标准化处理后的数据才服从标准正态分布，但是绝大部分情况下实际生产中的原始数据不仅不会服从正态分布并且分布还很可能是完全未知的，那么是否有办法对数据进行适当处理使得处理后的数据能够近似服从正态分布呢？</p>
 <p>答案是有的，这就是 Box-Cox 变换。假设某原始特征变量记为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span>，经过变换后的特征变量记为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">x&#x27;</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7519em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span></span></span></span>，如果 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span> 的取值均大于 $0$，则 Box-Cox 变换定义为
 <span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>x</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>=</mo><mrow><mo fence="true">{</mo><mtable rowspacing="0.36em" columnalign="left left" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mfrac><mrow><msup><mi>x</mi><mi>λ</mi></msup><mo>−</mo><mn>1</mn></mrow><mi>λ</mi></mfrac><mo separator="true">,</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>λ</mi><mo mathvariant="normal">≠</mo><mn>0</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>ln</mi><mo>⁡</mo><mi>x</mi><mo separator="true">,</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>λ</mi><mo>=</mo><mn>0</mn></mrow></mstyle></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">x&#x27; =
 \begin{cases}
@@ -651,9 +655,13 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <h2 id="_4">参考文献</h2>
 <p>[1] G.E.P. Box and D.R. Cox, “An Analysis of Transformations”, Journal of the Royal Statistical Society B, 26, 211-252 (1964).<br>
 [2] 盛骤, 谢式千, 潘承毅. 概率论与数理统计[M]. 高等教育出版社, 2008.<br>
-[3] 金秉福. 粒度分析中偏度系数的影响因素及其意义[J]. 海洋科学, 2012, 36(2):129-135.<br></p>
-<nav class="pager"><a href="Python%E7%9B%B8%E5%85%B3/%E4%BD%BF%E7%94%A8pipenv%E6%B5%81%E7%95%85%E5%88%9B%E5%BB%BA%E8%99%9A%E6%8B%9F%E7%8E%AF%E5%A2%83/">← 使用pipenv流畅创建虚拟环境</a><a href="%E9%94%AE%E9%BC%A0%E8%A3%85%E5%A4%87/Nuphy-Air60-Quick-Guide/"> Nuphy-Air60-Quick-Guide →</a></nav>
+[3] 金秉福. 粒度分析中偏度系数的影响因素及其意义[J]. 海洋科学, 2012, 36(2):129-135.<br></p></div>
+<nav class="pager"><a class="prev" href="Python%E7%9B%B8%E5%85%B3/%E4%BD%BF%E7%94%A8pipenv%E6%B5%81%E7%95%85%E5%88%9B%E5%BB%BA%E8%99%9A%E6%8B%9F%E7%8E%AF%E5%A2%83/"><span class="label">← 上一篇</span>使用pipenv流畅创建虚拟环境</a><a class="next" href="%E9%94%AE%E9%BC%A0%E8%A3%85%E5%A4%87/Nuphy-Air60-Quick-Guide/"><span class="label">下一篇 →</span>Nuphy-Air60-Quick-Guide</a></nav>
+</article>
 </main>
-<footer class="site"><div class="wrap">藏经阁 · 版权归作者所有 · <a href="../../../">回到首页</a></div></footer>
+<footer class="site-footer"><div class="wrap">
+  <p>藏经阁 · 碳基长官 · 版权归作者所有</p>
+  <p><a href="../../../">首页</a> · <a href="../../../sitemap.xml">站点地图</a> · <a href="../../../feed.xml">RSS</a></p>
+</div></footer>
 </body>
 </html>
