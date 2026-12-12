@@ -43,6 +43,18 @@
 - **不手改带同步标记的文章**——那些是同步脚本的产出，改了下次同步会被覆盖。要改就改 `social-agent` 里的源文章。
 - 角色判据与四类 `dir` 目录见全局 `~/.pi/agent/AGENTS.md`「会话间协作」节与 `~/.pi/agent/docs/agents-registry.md` 第 5 条。
 
+## 本地 clone 的 sparse-checkout（2026-12-12 调整）
+
+本仓库工作区用 **cone 模式**：检入 `docs/`、`scripts/`、`.github/`、`.pi/`、`notes/`、`quant/`、`assets/`、`slides/`、`post/` 与**根目录全部文件**；`ebooks/`（128 MB）与 `papers/`（25 MB）只在 git 历史里，不检出。
+
+重建规则（新 clone 或换机器时跑一次）：
+
+```bash
+git sparse-checkout set --cone docs scripts .github .pi notes quant assets slides post
+```
+
+**为什么改成这样**：旧规则是逐条白名单（`/docs/*.md`、`/deploy.py`、`/docs/go` …），每新增一个路径都要手动补，漏了就会出 `favicon.svg` 那种事故——`git add` 只打一行 `hint` 就跳过，PR 里少文件，线上 404。改成 cone 模式后，只要新文件落在上面这些路径里，`git add` 不需要 `--sparse`；只有落在 `ebooks` / `papers` 这两个排除目录里的才会被跳过。
+
 ## 规则索引
 
 - 本仓库硬约束：`.pi/APPEND_SYSTEM.md`
