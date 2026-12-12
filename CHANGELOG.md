@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+### 变更（编辑风视觉 + 浅色 / 暗色双主题，2026-12-12）
+
+- **为什么改**：上一版是「深色 + GitHub 配色 + 卡片边框」，所有技术博客都长这样，辨识度最低；而且用户要求两种主题都要好看（不能一套为主、一套凑数），且 SEO/GEO 优先级高于美观，改版不能碰检索相关的任何东西。
+- **改了什么**：① 换成编辑风——标题改用系统衬线栈（`Georgia` / `Songti SC` / `Noto Serif CJK SC`，零网络请求，不用 Google Fonts），去掉卡片边框与底色、改用留白与细分割线，表格去竖线，链接用下划线而非色块；② 浅色（暖白 `#faf9f7` + 靛蓝 `#1f5fa8`）与暗色（墨黑 `#141414` + 浅靛蓝 `#8ab4e8`）两套独立配色，两套正文对比度均过 WCAG AA；③ 四层主题机制：`prefers-color-scheme` 兜底、`data-theme` 手动覆盖、`<head>` 内联脚本防闪烁、右上角太阳/月亮按钮（内联 SVG）记忆选择到 `localStorage`；④ 图片统一圆角与淡描边，避免黑底配图在浅色主题里变成补丁。
+- **SEO/GEO 不受影响**：只改 CSS、字体栈与一段内联脚本。URL、sitemap、`llms.txt`、每页 title / description / canonical / JSON-LD、公式的 MathML 输出均未改动，爬虫拿到的 HTML 与改版前一致。
+- **验证**：浅色与暗色的首页、文章页各截图核对（headless Chrome）；`validate.py` 与 `deploy.py --check` 通过。
+
 ### 变更（sparse-checkout 换成 cone 模式，2026-12-12）
 
 - **为什么改**：旧规则是逐条白名单（`/docs/*.md`、`/deploy.py`、`/docs/go` …），每新增一个路径都要手动补。漏补时 `git add` 只打一行 `hint` 就跳过，PR 里少文件——`favicon.svg` 就是这么丢的：页面声明了图标、文件没进仓库、线上 404。
