@@ -1,10 +1,10 @@
-# blog（藏经阁）
+# blog（碳基長官の藏经阁）
 
 > 个人博客 · 构建时静态生成的文档站 · https://carboncmdr.github.io/blog
 
 ## 这是什么
 
-用户的个人博客「藏经阁」。docsify 站点，文章在 `docs/post/<分类>/` 下；线上由 GitHub Pages 从 `main` 分支的 `docs/` 目录直接发布（legacy 构建，没有前端打包步骤），因此**推送即上线**。
+用户的个人博客「碳基長官の藏经阁」。文章在 `docs/post/<分类>/` 下，由 `build.py` 在构建时生成静态页（每篇一个独立 URL，公式服务端渲染），线上由 GitHub Pages 从 `main` 分支的 `docs/` 目录直接发布，因此**推送即上线**。
 
 ## 归谁负责
 

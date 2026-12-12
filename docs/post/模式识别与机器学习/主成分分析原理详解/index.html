@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>主成分分析原理详解 | 藏经阁</title>
+<title>主成分分析原理详解 | 碳基長官の藏经阁</title>
 <meta name="description" content="主成分分析概要 一般情况下数据集特征维数会特别大，在用机器学习算法建模的时候由于维数灾难所带来的各种问题经常需要把数据降到一个较低的维度，同时又要保证丢失的信息尽可能的少，如果丢失的信息量在可忍受的范围内可以降低到三维或二维则可以很容易把样">
-<meta name="author" content="碳基长官">
+<meta name="author" content="碳基長官">
 <link rel="canonical" href="https://carboncmdr.github.io/blog/post/%E6%A8%A1%E5%BC%8F%E8%AF%86%E5%88%AB%E4%B8%8E%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E4%B8%BB%E6%88%90%E5%88%86%E5%88%86%E6%9E%90%E5%8E%9F%E7%90%86%E8%AF%A6%E8%A7%A3/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="主成分分析原理详解 | 藏经阁">
+<meta property="og:title" content="主成分分析原理详解 | 碳基長官の藏经阁">
 <meta property="og:description" content="主成分分析概要 一般情况下数据集特征维数会特别大，在用机器学习算法建模的时候由于维数灾难所带来的各种问题经常需要把数据降到一个较低的维度，同时又要保证丢失的信息尽可能的少，如果丢失的信息量在可忍受的范围内可以降低到三维或二维则可以很容易把样">
 <meta property="og:url" content="https://carboncmdr.github.io/blog/post/%E6%A8%A1%E5%BC%8F%E8%AF%86%E5%88%AB%E4%B8%8E%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E4%B8%BB%E6%88%90%E5%88%86%E5%88%86%E6%9E%90%E5%8E%9F%E7%90%86%E8%AF%A6%E8%A7%A3/">
-<meta property="og:site_name" content="藏经阁">
+<meta property="og:site_name" content="碳基長官の藏经阁">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../../../assets/katex.css">
 <link rel="stylesheet" href="../../../assets/site.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "主成分分析原理详解", "description": "主成分分析概要 一般情况下数据集特征维数会特别大，在用机器学习算法建模的时候由于维数灾难所带来的各种问题经常需要把数据降到一个较低的维度，同时又要保证丢失的信息尽可能的少，如果丢失的信息量在可忍受的范围内可以降低到三维或二维则可以很容易把样", "datePublished": "2022-01-05", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "碳基长官"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://carboncmdr.github.io/blog/post/%E6%A8%A1%E5%BC%8F%E8%AF%86%E5%88%AB%E4%B8%8E%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E4%B8%BB%E6%88%90%E5%88%86%E5%88%86%E6%9E%90%E5%8E%9F%E7%90%86%E8%AF%A6%E8%A7%A3/"}, "keywords": "机器学习, 降维, 主成分分析"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "主成分分析原理详解", "description": "主成分分析概要 一般情况下数据集特征维数会特别大，在用机器学习算法建模的时候由于维数灾难所带来的各种问题经常需要把数据降到一个较低的维度，同时又要保证丢失的信息尽可能的少，如果丢失的信息量在可忍受的范围内可以降低到三维或二维则可以很容易把样", "datePublished": "2022-01-05", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "碳基長官"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://carboncmdr.github.io/blog/post/%E6%A8%A1%E5%BC%8F%E8%AF%86%E5%88%AB%E4%B8%8E%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E4%B8%BB%E6%88%90%E5%88%86%E5%88%86%E6%9E%90%E5%8E%9F%E7%90%86%E8%AF%A6%E8%A7%A3/"}, "keywords": "机器学习, 降维, 主成分分析"}</script>
 </head>
 <body>
 <header class="site-header"><div class="wrap">
-  <a class="brand" href="../../../">藏经阁</a>
-  <p class="tagline">碳基长官的技术笔记 · 公式与推导写全，结论给边界</p>
+  <a class="brand" href="../../../">碳基長官の藏经阁</a>
+  <p class="tagline">量化交易 · 统计检验 · 机器学习</p>
 </div></header>
 <main class="wrap">
 <article>
@@ -198,7 +198,7 @@ L \left(\mathbf E, \Lambda\right)
 </article>
 </main>
 <footer class="site-footer"><div class="wrap">
-  <p>藏经阁 · 碳基长官 · 版权归作者所有</p>
+  <p>碳基長官 · 版权归作者所有</p>
   <p><a href="../../../">首页</a> · <a href="../../../sitemap.xml">站点地图</a> · <a href="../../../feed.xml">RSS</a></p>
 </div></footer>
 </body>
