@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+### 变更（sparse-checkout 换成 cone 模式，2026-12-12）
+
+- **为什么改**：旧规则是逐条白名单（`/docs/*.md`、`/deploy.py`、`/docs/go` …），每新增一个路径都要手动补。漏补时 `git add` 只打一行 `hint` 就跳过，PR 里少文件——`favicon.svg` 就是这么丢的：页面声明了图标、文件没进仓库、线上 404。
+- **改了什么**：工作区改成 cone 模式，检入 `docs/`、`scripts/`、`.github/`、`.pi/`、`notes/`、`quant/`、`assets/`、`slides/`、`post/` 与根目录全部文件；只排除 `ebooks/`（128 MB）与 `papers/`（25 MB）。`AGENTS.md` 记下重建命令与原理。
+- **影响**：常规开发文件全部落在规则内，`git add` 不再需要 `--sparse`。工作区体积仍以 `docs/`（53 MB）为主。
+- **验证**：切换后 28 篇文章、`build.py`、`requirements.txt`、`docs/assets/`、`docs/favicon.svg` 全部在位，`git status` 干净。
+
 ## [1.5.0] - 2026-12-12
 
 ### 变更（视觉重做与品牌名，2026-12-12）
