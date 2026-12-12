@@ -4,25 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Introduction-to-Boosted-Trees | 藏经阁</title>
-<meta name="description" content="Introduction-to-Boosted-Trees：This artical mainly referrence from https://xgboost.readthedocs.io/en/stable/tutorials/model.html. XGBoost sta">
+<meta name="description" content="This artical mainly referrence from https://xgboost.readthedocs.io/en/stable/tutorials/model.html. XGBoost stands for “E">
 <meta name="author" content="碳基长官">
 <link rel="canonical" href="https://carboncmdr.github.io/blog/post/%E6%A8%A1%E5%BC%8F%E8%AF%86%E5%88%AB%E4%B8%8E%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/Introduction-to-Boosted-Trees/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Introduction-to-Boosted-Trees | 藏经阁">
-<meta property="og:description" content="Introduction-to-Boosted-Trees：This artical mainly referrence from https://xgboost.readthedocs.io/en/stable/tutorials/model.html. XGBoost sta">
+<meta property="og:description" content="This artical mainly referrence from https://xgboost.readthedocs.io/en/stable/tutorials/model.html. XGBoost stands for “E">
 <meta property="og:url" content="https://carboncmdr.github.io/blog/post/%E6%A8%A1%E5%BC%8F%E8%AF%86%E5%88%AB%E4%B8%8E%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/Introduction-to-Boosted-Trees/">
 <meta property="og:site_name" content="藏经阁">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../../../assets/katex.css">
 <link rel="stylesheet" href="../../../assets/site.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Introduction-to-Boosted-Trees", "description": "Introduction-to-Boosted-Trees：This artical mainly referrence from https://xgboost.readthedocs.io/en/stable/tutorials/model.html. XGBoost sta", "datePublished": "2022-10-17", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "碳基长官"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://carboncmdr.github.io/blog/post/%E6%A8%A1%E5%BC%8F%E8%AF%86%E5%88%AB%E4%B8%8E%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/Introduction-to-Boosted-Trees/"}, "keywords": "XGBoost, Boosted Trees"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Introduction-to-Boosted-Trees", "description": "This artical mainly referrence from https://xgboost.readthedocs.io/en/stable/tutorials/model.html. XGBoost stands for “E", "datePublished": "2022-10-17", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "碳基长官"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://carboncmdr.github.io/blog/post/%E6%A8%A1%E5%BC%8F%E8%AF%86%E5%88%AB%E4%B8%8E%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/Introduction-to-Boosted-Trees/"}, "keywords": "XGBoost, Boosted Trees"}</script>
 </head>
 <body>
-<header class="site"><div class="wrap"><a href="../../../">藏经阁</a><span class="sub">碳基长官的技术笔记：交易机制、统计检验、机器学习与工程实践。公式与推导写全，结论</span></div></header>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="../../../">藏经阁</a>
+  <p class="tagline">碳基长官的技术笔记 · 公式与推导写全，结论给边界</p>
+</div></header>
 <main class="wrap">
-<h1>Introduction-to-Boosted-Trees</h1>
-<div class="meta"><span>2022-10-17</span><span>关键词：XGBoost, Boosted Trees</span></div>
-<p>This artical mainly referrence from https://xgboost.readthedocs.io/en/stable/tutorials/model.html.</p>
+<article>
+<div class="article-meta"><a class="chip" href="../../../">模式识别与机器学习</a><span class="dot">·</span><time>2022-10-17</time><span class="dot">·</span><span class="read">约 1 分钟</span></div>
+<h1 class="article-title">Introduction-to-Boosted-Trees</h1>
+<div class="content"><p>This artical mainly referrence from https://xgboost.readthedocs.io/en/stable/tutorials/model.html.</p>
 <p>XGBoost stands for “Extreme Gradient Boosting”, where the term “Gradient Boosting” originates from the paper <em>Greedy Function Approximation: A Gradient Boosting Machine</em>, by Friedman.</p>
 <p>The <strong>gradient boosted trees</strong> has been around for a while, and there are a lot of materials on the topic. This tutorial will explain boosted trees in a self-contained and principled way using the elements of supervised learning. We think this explanation is cleaner, more formal, and motivates the model formulation used in XGBoost.</p>
 <h2 id="elements-of-supervised-learning">Elements of Supervised Learning</h2>
@@ -35,9 +39,13 @@
 <p>A salient characteristic of objective functions is that they consist two parts: <strong>training loss</strong> and <strong>regularization term</strong>:
 <span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>o</mi><mi>b</mi><mi>j</mi><mrow><mo fence="true">(</mo><mi>θ</mi><mo fence="true">)</mo></mrow><mo>=</mo><mi>L</mi><mrow><mo fence="true">(</mo><mi>θ</mi><mo fence="true">)</mo></mrow><mo>+</mo><mi mathvariant="normal">Ω</mi><mrow><mo fence="true">(</mo><mi>θ</mi><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">obj\left(\theta\right) = L\left(\theta\right) + \Omega\left(\theta\right)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">o</span><span class="mord mathnormal" style="margin-right:0.0572em;">bj</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">(</span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="mclose delimcenter" style="top:0em;">)</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">L</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">(</span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="mclose delimcenter" style="top:0em;">)</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Ω</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">(</span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="mclose delimcenter" style="top:0em;">)</span></span></span></span></span></span>
 where <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span></span></span></span> is the training loss function, and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">\Omega</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord">Ω</span></span></span></span> is the regularization term. The training loss measures how <em>predictive</em> our model is with respect to the training data. A common choice of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span></span></span></span> is the <em>mean squared error</em>, which is given by
-<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow></mrow><annotation encoding="application/x-tex"></annotation></semantics></math></span><span class="katex-html" aria-hidden="true"></span></span></span></p>
-<nav class="pager"><a href="%E9%AB%98%E6%95%88%E7%8E%87%E8%BD%AF%E4%BB%B6%E6%88%96%E6%96%B9%E6%B3%95/Scroll-Reverser-for-MacOS/">← Scroll-Reverser-for-MacOS</a><a href="Python%E7%9B%B8%E5%85%B3/%E5%A4%AA%E6%9E%81-%E6%8F%90%E9%AB%98%E8%AE%A1%E7%AE%97%E5%AF%86%E9%9B%86%E5%9E%8BPython%E4%BB%A3%E7%A0%81%E8%BF%90%E8%A1%8C%E9%80%9F%E5%BA%A6/"> 太极-提高计算密集型Python代码运行速度 →</a></nav>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow></mrow><annotation encoding="application/x-tex"></annotation></semantics></math></span><span class="katex-html" aria-hidden="true"></span></span></span></p></div>
+<nav class="pager"><a class="prev" href="%E9%AB%98%E6%95%88%E7%8E%87%E8%BD%AF%E4%BB%B6%E6%88%96%E6%96%B9%E6%B3%95/Scroll-Reverser-for-MacOS/"><span class="label">← 上一篇</span>Scroll-Reverser-for-MacOS</a><a class="next" href="Python%E7%9B%B8%E5%85%B3/%E5%A4%AA%E6%9E%81-%E6%8F%90%E9%AB%98%E8%AE%A1%E7%AE%97%E5%AF%86%E9%9B%86%E5%9E%8BPython%E4%BB%A3%E7%A0%81%E8%BF%90%E8%A1%8C%E9%80%9F%E5%BA%A6/"><span class="label">下一篇 →</span>太极-提高计算密集型Python代码运行速度</a></nav>
+</article>
 </main>
-<footer class="site"><div class="wrap">藏经阁 · 版权归作者所有 · <a href="../../../">回到首页</a></div></footer>
+<footer class="site-footer"><div class="wrap">
+  <p>藏经阁 · 碳基长官 · 版权归作者所有</p>
+  <p><a href="../../../">首页</a> · <a href="../../../sitemap.xml">站点地图</a> · <a href="../../../feed.xml">RSS</a></p>
+</div></footer>
 </body>
 </html>

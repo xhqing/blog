@@ -53,41 +53,97 @@ INLINE_MATH = re.compile(r"(?<!\\)\$(?!\$)([^$\n]{1,200}?)(?<!\\)\$(?!\$)")
 CJK = re.compile(r"[\u4e00-\u9fff]")
 FENCE = re.compile(r"^\s*(```|~~~)")
 
+SITE_TAG = "碳基长官的技术笔记 · 公式与推导写全，结论给边界"
+
 CSS = """
-:root{--fg:#1c1c1e;--muted:#6b6b70;--bg:#fff;--line:#e6e6ea;--accent:#0b63ce;--code-bg:#f6f6f8}
+:root{
+  --bg:#0d1117;--surface:#161b22;--surface2:#1c2128;--border:#30363d;
+  --text:#e6edf3;--muted:#9198a1;--accent:#58a6ff;--accent-soft:rgba(88,166,255,.12);
+  --radius:10px;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
-.wrap{max-width:760px;margin:0 auto;padding:0 20px}
-header.site{border-bottom:1px solid var(--line);padding:14px 0;margin-bottom:32px}
-header.site a{color:var(--fg);text-decoration:none;font-weight:700;font-size:18px}
-header.site .sub{color:var(--muted);font-size:13px;margin-left:10px;font-weight:400}
-h1{font-size:26px;line-height:1.4;margin:0 0 8px}
-h2{font-size:20px;margin:34px 0 12px;padding-top:6px;border-top:1px solid var(--line)}
-h3{font-size:17px;margin:24px 0 10px}
-p{margin:14px 0}
-a{color:var(--accent)}
-.meta{color:var(--muted);font-size:13px;margin-bottom:26px}
-.meta span+span{margin-left:14px}
-code{background:var(--code-bg);padding:1px 5px;border-radius:4px;font-size:14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-pre{background:var(--code-bg);padding:14px 16px;border-radius:8px;overflow-x:auto}
-pre code{background:none;padding:0;font-size:13.5px;line-height:1.6}
-blockquote{margin:16px 0;padding:2px 16px;border-left:3px solid var(--line);color:var(--muted)}
-table{border-collapse:collapse;width:100%;margin:18px 0;font-size:14.5px;display:block;overflow-x:auto}
-th,td{border:1px solid var(--line);padding:7px 10px;text-align:left}
-th{background:var(--code-bg)}
-img{max-width:100%;height:auto}
-.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
-hr{border:0;border-top:1px solid var(--line);margin:32px 0}
-nav.pager{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:14px}
-nav.pager a{text-decoration:none}
-.cat{margin:30px 0 6px;font-size:13px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
-ul.posts{list-style:none;padding:0;margin:0}
-ul.posts li{padding:9px 0;border-bottom:1px dashed var(--line)}
-ul.posts a{text-decoration:none;color:var(--fg)}
-ul.posts a:hover{color:var(--accent)}
-ul.posts .d{color:var(--muted);font-size:13px;margin-left:10px}
-footer.site{border-top:1px solid var(--line);margin-top:60px;padding:20px 0 40px;color:var(--muted);font-size:13px}
-footer.site a{color:var(--muted)}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:16.5px/1.85 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:740px;margin:0 auto;padding:0 24px}
+
+/* ── header / footer ── */
+.site-header{border-bottom:1px solid var(--border);background:linear-gradient(180deg,rgba(22,27,34,.85),transparent)}
+.site-header .wrap{display:flex;align-items:baseline;gap:14px;padding:20px 24px}
+.brand{color:var(--text);text-decoration:none;font-weight:700;font-size:19px;letter-spacing:.01em}
+.brand:hover{color:var(--accent)}
+.tagline{color:var(--muted);font-size:13px;margin:0;line-height:1.6}
+.site-footer{margin-top:72px;border-top:1px solid var(--border);padding:24px 0 48px;color:var(--muted);font-size:13px;line-height:1.9}
+.site-footer p{margin:0}
+.site-footer a{color:var(--muted);text-decoration:none}
+.site-footer a:hover{color:var(--accent)}
+
+/* ── 首页 ── */
+.intro{padding:48px 0 8px}
+.intro p{margin:0;font-size:16px;line-height:1.7;color:var(--text)}
+.intro .count-line{color:var(--muted);font-size:13.5px;margin-top:8px}
+.cat{display:flex;align-items:center;gap:10px;margin:44px 0 16px}
+.cat h2{font-size:15px;margin:0;font-weight:600;letter-spacing:.01em}
+.cat .count{font-size:12px;color:var(--muted);background:var(--surface);border:1px solid var(--border);padding:1px 9px;border-radius:999px}
+.post-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.post-item a{display:block;padding:17px 20px;border:1px solid var(--border);border-radius:var(--radius);
+  background:var(--surface);text-decoration:none;transition:border-color .18s,background .18s,transform .18s}
+.post-item a:hover{border-color:var(--accent);background:var(--surface2);transform:translateY(-1px)}
+.post-item h3{margin:0 0 7px;font-size:16.5px;font-weight:600;color:var(--text);line-height:1.55}
+.post-item a:hover h3{color:var(--accent)}
+.post-item .excerpt{margin:0 0 10px;color:var(--muted);font-size:14px;line-height:1.75}
+.post-item time{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* ── 文章页 ── */
+article{padding:48px 0 0}
+.article-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:16px;font-size:13px;color:var(--muted)}
+.article-meta time,.article-meta .read{font-variant-numeric:tabular-nums}
+.article-meta .dot{opacity:.5}
+.chip{background:var(--accent-soft);color:var(--accent);padding:2px 11px;border-radius:999px;font-size:12.5px;text-decoration:none}
+.article-title{font-size:31px;line-height:1.4;margin:0 0 22px;letter-spacing:-.01em;font-weight:700}
+.content{font-size:17px;line-height:1.92;color:#d8dee6}
+.content p{margin:1.15em 0}
+.content h2{font-size:22px;margin:2.2em 0 .75em;padding-bottom:.42em;border-bottom:1px solid var(--border);font-weight:650;color:var(--text)}
+.content h3{font-size:18px;margin:1.8em 0 .55em;font-weight:650;color:var(--text)}
+.content h4{font-size:16px;margin:1.6em 0 .5em;font-weight:600}
+.content a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(88,166,255,.35)}
+.content a:hover{border-bottom-color:var(--accent)}
+.content strong{color:#fff;font-weight:650}
+.content code{background:var(--surface2);border:1px solid var(--border);padding:.12em .42em;border-radius:5px;
+  font-size:.86em;font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace}
+.content pre{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;overflow-x:auto;margin:1.4em 0}
+.content pre code{background:none;border:none;padding:0;font-size:13.5px;line-height:1.75}
+.content blockquote{margin:1.4em 0;padding:10px 18px;border-left:3px solid var(--accent);
+  background:var(--accent-soft);border-radius:0 8px 8px 0;color:var(--muted)}
+.content blockquote p{margin:.4em 0}
+.content img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--border);display:block;margin:1.6em auto}
+.content table{border-collapse:collapse;width:100%;margin:1.6em 0;font-size:15px;display:block;overflow-x:auto;border-radius:var(--radius)}
+.content th,.content td{border:1px solid var(--border);padding:9px 13px;text-align:left;vertical-align:top}
+.content th{background:var(--surface);font-weight:600}
+.content tr:nth-child(even) td{background:rgba(255,255,255,.016)}
+.content ul,.content ol{padding-left:1.5em}
+.content li{margin:.45em 0}
+.content hr{border:0;border-top:1px solid var(--border);margin:2.6em 0}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:6px 0}
+
+/* ── 上下篇 ── */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:56px 0 0}
+.pager a{display:block;padding:15px 18px;border:1px solid var(--border);border-radius:var(--radius);
+  background:var(--surface);text-decoration:none;color:var(--text);font-size:14.5px;line-height:1.6;transition:.18s}
+.pager a:hover{border-color:var(--accent);color:var(--accent)}
+.pager .label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+.pager .next{text-align:right}
+
+@media(max-width:640px){
+  .wrap{padding:0 18px}
+  .site-header .wrap{flex-direction:column;gap:4px;padding:16px 18px}
+  .intro{padding:36px 0 12px}
+  .intro h1{font-size:25px}
+  .article-title{font-size:25px}
+  .content{font-size:16px;line-height:1.85}
+  .pager{grid-template-columns:1fr}
+}
 """
 
 PAGE_TMPL = Template("""<!DOCTYPE html>
@@ -110,11 +166,17 @@ PAGE_TMPL = Template("""<!DOCTYPE html>
 {% if jsonld %}<script type="application/ld+json">{{ jsonld | safe }}</script>{% endif %}
 </head>
 <body>
-<header class="site"><div class="wrap"><a href="{{ root }}">{{ site_title }}</a><span class="sub">{{ site_desc_short }}</span></div></header>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="{{ root }}">{{ site_title }}</a>
+  <p class="tagline">{{ site_tag }}</p>
+</div></header>
 <main class="wrap">
 {{ body | safe }}
 </main>
-<footer class="site"><div class="wrap">{{ site_title }} · 版权归作者所有 · <a href="{{ root }}">回到首页</a></div></footer>
+<footer class="site-footer"><div class="wrap">
+  <p>{{ site_title }} · {{ author }} · 版权归作者所有</p>
+  <p><a href="{{ root }}">首页</a> · <a href="{{ root }}sitemap.xml">站点地图</a> · <a href="{{ root }}feed.xml">RSS</a></p>
+</div></footer>
 </body>
 </html>
 """)
@@ -150,6 +212,9 @@ class Post:
                 continue
             break
         self.body_md = "\n".join(lines[body_start:]).strip()
+        self.chars = len(CJK.findall(self.body_md))
+        # 块公式读起来比正文慢，按 60 字/个折进阅读时长，否则公式密集的推导会被低估一半。
+        self.math_blocks = len(BLOCK_MATH.findall(self.body_md))
         head = "\n".join(lines[:8])
         m = TITLE_MARK.search(head)
         self.title = m.group(1).strip() if m else self.stem
@@ -160,11 +225,14 @@ class Post:
         self.desc = self._make_desc()
 
     def _make_desc(self) -> str:
-        text = re.sub(r"[`*#>\[\]()$]", "", self.body_md)
+        # 先去掉图片、代码块与链接语法，否则摘要里会混进 `![alt](path)` 这种字符串。
+        text = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", self.body_md)
+        text = re.sub(r"```.*?```", "", text, flags=re.S)
         text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+        text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", text)
+        text = re.sub(r"^#{1,6}\s*", "", text, flags=re.M)
+        text = re.sub(r"[`*#>|$]", "", text)
         text = re.sub(r"\s+", " ", text).strip()
-        if self.keywords:
-            return f"{self.title}：{text[:110]}" if len(text) > 110 else f"{self.title}：{text}"
         return text[:120]
 
     def output(self) -> Path:
@@ -281,17 +349,33 @@ def build_post(post: Post, all_posts: list[Post], check: bool) -> list[str]:
     next_p = all_posts[idx + 1] if idx < len(all_posts) - 1 else None
     pager = []
     if prev_p:
-        pager.append(f'<a href="{quote(prev_p.category)}/{quote(prev_p.stem)}/">← {prev_p.title}</a>')
+        pager.append(
+            f'<a class="prev" href="{quote(prev_p.category)}/{quote(prev_p.stem)}/">'
+            f'<span class="label">← 上一篇</span>{prev_p.title}</a>'
+        )
     else:
         pager.append("<span></span>")
     if next_p:
-        pager.append(f'<a href="{quote(next_p.category)}/{quote(next_p.stem)}/"> {next_p.title} →</a>')
+        pager.append(
+            f'<a class="next" href="{quote(next_p.category)}/{quote(next_p.stem)}/">'
+            f'<span class="label">下一篇 →</span>{next_p.title}</a>'
+        )
+    else:
+        pager.append("<span></span>")
+    minutes = max(1, round((post.chars + post.math_blocks * 60) / 350))
+    meta_bits = [
+        f'<a class="chip" href="../../../">{post.category}</a>' if post.category else "",
+        f"<time>{post.date}</time>" if post.date else "",
+        f'<span class="read">约 {minutes} 分钟</span>',
+    ]
+    meta = '<div class="article-meta">' + "".join(b + '<span class="dot">·</span>' for b in [m for m in meta_bits if m]) + "</div>"
     body = "\n".join([
-        f"<h1>{post.title}</h1>",
-        f'<div class="meta"><span>{post.date}</span>'
-        + (f"<span>关键词：{post.keywords}</span>" if post.keywords else "") + "</div>",
-        html,
+        "<article>",
+        meta.replace('<span class="dot">·</span></div>', "</div>"),
+        f'<h1 class="article-title">{post.title}</h1>',
+        f'<div class="content">{html}</div>',
         f'<nav class="pager">{"".join(pager)}</nav>',
+        "</article>",
     ])
     jsonld = json.dumps({
         "@context": "https://schema.org",
@@ -312,7 +396,7 @@ def build_post(post: Post, all_posts: list[Post], check: bool) -> list[str]:
         og_type="article",
         root="../../../",
         site_title=SITE_TITLE,
-        site_desc_short=SITE_DESC[:40],
+        site_tag=SITE_TAG,
         body=body,
         jsonld=jsonld,
     )
@@ -329,13 +413,22 @@ def build_index(posts: list[Post], check: bool) -> None:
         groups.setdefault(p.category, []).append(p)
     order = {name: i for i, name in enumerate(CATEGORY_ORDER)}
     cats = sorted(groups, key=lambda c: (order.get(c, 999), c))
-    blocks: list[str] = []
+    blocks: list[str] = [
+        '<div class="intro">'
+        '<p>交易机制、统计检验、机器学习与工程实践。公式与推导写全，结论给边界。</p>'
+        f'<p class="count-line">共 {len(posts)} 篇 · 按分类排列</p>'
+        "</div>"
+    ]
     for cat in cats:
-        blocks.append(f'<div class="cat">{cat}</div><ul class="posts">')
-        for p in sorted(groups[cat], key=lambda x: (x.order, x.stem)):
+        items = sorted(groups[cat], key=lambda x: (x.order, x.stem))
+        blocks.append(f'<div class="cat"><h2>{cat}</h2><span class="count">{len(items)}</span></div>')
+        blocks.append('<ul class="post-list">')
+        for p in items:
+            excerpt = p.desc[:96] + ("…" if len(p.desc) > 96 else "")
             blocks.append(
-                f'<li><a href="post/{quote(p.category)}/{quote(p.stem)}/">{p.title}</a>'
-                f'<span class="d">{p.date}</span></li>'
+                f'<li class="post-item"><a href="post/{quote(p.category)}/{quote(p.stem)}/">'
+                f'<h3>{p.title}</h3><p class="excerpt">{excerpt}</p>'
+                f'<time>{p.date}</time></a></li>'
             )
         blocks.append("</ul>")
     # 旧 docsify 的 hash 链接（微信 / 朋友圈里已经发出去的）打开时会落在首页，
@@ -361,7 +454,7 @@ def build_index(posts: list[Post], check: bool) -> None:
         og_type="website",
         root="",
         site_title=SITE_TITLE,
-        site_desc_short="",
+        site_tag=SITE_TAG,
         body="".join(blocks) + redirect,
         jsonld=jsonld,
     )

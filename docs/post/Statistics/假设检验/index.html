@@ -4,25 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>假设检验 | 藏经阁</title>
-<meta name="description" content="假设检验：什么是假设检验 在总体的分布函数完全未知或只知其形式、但不知其参数的情况，为了推断总体的某些未知特性，提出某些关于总体的假设。我们要根据样本对所提出的假设做出是拒绝还是接受的决策，假设检验就是做出这一决策的过程。 单个总">
+<meta name="description" content="什么是假设检验 在总体的分布函数完全未知或只知其形式、但不知其参数的情况，为了推断总体的某些未知特性，提出某些关于总体的假设。我们要根据样本对所提出的假设做出是拒绝还是接受的决策，假设检验就是做出这一决策的过程。 单个总体参数的假设检验 验">
 <meta name="author" content="碳基长官">
 <link rel="canonical" href="https://carboncmdr.github.io/blog/post/Statistics/%E5%81%87%E8%AE%BE%E6%A3%80%E9%AA%8C/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="假设检验 | 藏经阁">
-<meta property="og:description" content="假设检验：什么是假设检验 在总体的分布函数完全未知或只知其形式、但不知其参数的情况，为了推断总体的某些未知特性，提出某些关于总体的假设。我们要根据样本对所提出的假设做出是拒绝还是接受的决策，假设检验就是做出这一决策的过程。 单个总">
+<meta property="og:description" content="什么是假设检验 在总体的分布函数完全未知或只知其形式、但不知其参数的情况，为了推断总体的某些未知特性，提出某些关于总体的假设。我们要根据样本对所提出的假设做出是拒绝还是接受的决策，假设检验就是做出这一决策的过程。 单个总体参数的假设检验 验">
 <meta property="og:url" content="https://carboncmdr.github.io/blog/post/Statistics/%E5%81%87%E8%AE%BE%E6%A3%80%E9%AA%8C/">
 <meta property="og:site_name" content="藏经阁">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../../../assets/katex.css">
 <link rel="stylesheet" href="../../../assets/site.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "假设检验", "description": "假设检验：什么是假设检验 在总体的分布函数完全未知或只知其形式、但不知其参数的情况，为了推断总体的某些未知特性，提出某些关于总体的假设。我们要根据样本对所提出的假设做出是拒绝还是接受的决策，假设检验就是做出这一决策的过程。 单个总", "datePublished": "2023-07-05", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "碳基长官"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://carboncmdr.github.io/blog/post/Statistics/%E5%81%87%E8%AE%BE%E6%A3%80%E9%AA%8C/"}, "keywords": "假设检验, A/B测试"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "假设检验", "description": "什么是假设检验 在总体的分布函数完全未知或只知其形式、但不知其参数的情况，为了推断总体的某些未知特性，提出某些关于总体的假设。我们要根据样本对所提出的假设做出是拒绝还是接受的决策，假设检验就是做出这一决策的过程。 单个总体参数的假设检验 验", "datePublished": "2023-07-05", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "碳基长官"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://carboncmdr.github.io/blog/post/Statistics/%E5%81%87%E8%AE%BE%E6%A3%80%E9%AA%8C/"}, "keywords": "假设检验, A/B测试"}</script>
 </head>
 <body>
-<header class="site"><div class="wrap"><a href="../../../">藏经阁</a><span class="sub">碳基长官的技术笔记：交易机制、统计检验、机器学习与工程实践。公式与推导写全，结论</span></div></header>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="../../../">藏经阁</a>
+  <p class="tagline">碳基长官的技术笔记 · 公式与推导写全，结论给边界</p>
+</div></header>
 <main class="wrap">
-<h1>假设检验</h1>
-<div class="meta"><span>2023-07-05</span><span>关键词：假设检验, A/B测试</span></div>
-<h2 id="_1">什么是假设检验</h2>
+<article>
+<div class="article-meta"><a class="chip" href="../../../">Statistics</a><span class="dot">·</span><time>2023-07-05</time><span class="dot">·</span><span class="read">约 7 分钟</span></div>
+<h1 class="article-title">假设检验</h1>
+<div class="content"><h2 id="_1">什么是假设检验</h2>
 <p>在总体的分布函数完全未知或只知其形式、但不知其参数的情况，为了推断总体的某些未知特性，提出某些关于总体的假设。我们要根据样本对所提出的假设做出是拒绝还是接受的决策，假设检验就是做出这一决策的过程。</p>
 <h2 id="_2">单个总体参数的假设检验</h2>
 <p>验证某个总体的均值、标准差或比例和一个常数的大小关系，称为单总体的假设检验(或单样本的假设检验)。</p>
@@ -147,9 +151,13 @@ print(f&quot;Cohen's h: {cohen_h:.6f}&quot;)
 <p>效应量的类型：Cohen's h</p>
 <p>效应量的值：0.053536</p>
 <p>对效应量的解释：效应量低于0.2，属于小效应量，虽然实验组的购买转化率与对照组的购买转化率之间的差异具有显著性，但差异不大。</p>
-<p>最终结论：实验组的购买转化率与对照组的购买转化率之间有显著差异，虽然差异不大，但达到优化目标。</p>
-<nav class="pager"><a href="Statistics/%E5%9F%BA%E7%A1%80%E6%A6%82%E5%BF%B5/">← 基础概念</a><a href="Conda%E7%9B%B8%E5%85%B3/%E5%B8%B8%E7%94%A8Conda%E5%91%BD%E4%BB%A4%E6%B1%87%E6%80%BB/"> 常用Conda命令汇总 →</a></nav>
+<p>最终结论：实验组的购买转化率与对照组的购买转化率之间有显著差异，虽然差异不大，但达到优化目标。</p></div>
+<nav class="pager"><a class="prev" href="Statistics/%E5%9F%BA%E7%A1%80%E6%A6%82%E5%BF%B5/"><span class="label">← 上一篇</span>基础概念</a><a class="next" href="Conda%E7%9B%B8%E5%85%B3/%E5%B8%B8%E7%94%A8Conda%E5%91%BD%E4%BB%A4%E6%B1%87%E6%80%BB/"><span class="label">下一篇 →</span>常用Conda命令汇总</a></nav>
+</article>
 </main>
-<footer class="site"><div class="wrap">藏经阁 · 版权归作者所有 · <a href="../../../">回到首页</a></div></footer>
+<footer class="site-footer"><div class="wrap">
+  <p>藏经阁 · 碳基长官 · 版权归作者所有</p>
+  <p><a href="../../../">首页</a> · <a href="../../../sitemap.xml">站点地图</a> · <a href="../../../feed.xml">RSS</a></p>
+</div></footer>
 </body>
 </html>

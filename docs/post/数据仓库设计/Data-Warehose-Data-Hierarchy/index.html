@@ -4,25 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Data-Warehose-Data-Hierarchy | 藏经阁</title>
-<meta name="description" content="Data-Warehose-Data-Hierarchy：Each company's business can be layered according to its own business needs; Currently more popular data layer:">
+<meta name="description" content="Each company's business can be layered according to its own business needs; Currently more popular data layer: Data Oper">
 <meta name="author" content="碳基长官">
 <link rel="canonical" href="https://carboncmdr.github.io/blog/post/%E6%95%B0%E6%8D%AE%E4%BB%93%E5%BA%93%E8%AE%BE%E8%AE%A1/Data-Warehose-Data-Hierarchy/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Data-Warehose-Data-Hierarchy | 藏经阁">
-<meta property="og:description" content="Data-Warehose-Data-Hierarchy：Each company's business can be layered according to its own business needs; Currently more popular data layer:">
+<meta property="og:description" content="Each company's business can be layered according to its own business needs; Currently more popular data layer: Data Oper">
 <meta property="og:url" content="https://carboncmdr.github.io/blog/post/%E6%95%B0%E6%8D%AE%E4%BB%93%E5%BA%93%E8%AE%BE%E8%AE%A1/Data-Warehose-Data-Hierarchy/">
 <meta property="og:site_name" content="藏经阁">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../../../assets/katex.css">
 <link rel="stylesheet" href="../../../assets/site.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Data-Warehose-Data-Hierarchy", "description": "Data-Warehose-Data-Hierarchy：Each company's business can be layered according to its own business needs; Currently more popular data layer:", "datePublished": "2022-10-26", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "碳基长官"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://carboncmdr.github.io/blog/post/%E6%95%B0%E6%8D%AE%E4%BB%93%E5%BA%93%E8%AE%BE%E8%AE%A1/Data-Warehose-Data-Hierarchy/"}, "keywords": "Data Warehouse, Data Hierarchy"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Data-Warehose-Data-Hierarchy", "description": "Each company's business can be layered according to its own business needs; Currently more popular data layer: Data Oper", "datePublished": "2022-10-26", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "碳基长官"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://carboncmdr.github.io/blog/post/%E6%95%B0%E6%8D%AE%E4%BB%93%E5%BA%93%E8%AE%BE%E8%AE%A1/Data-Warehose-Data-Hierarchy/"}, "keywords": "Data Warehouse, Data Hierarchy"}</script>
 </head>
 <body>
-<header class="site"><div class="wrap"><a href="../../../">藏经阁</a><span class="sub">碳基长官的技术笔记：交易机制、统计检验、机器学习与工程实践。公式与推导写全，结论</span></div></header>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="../../../">藏经阁</a>
+  <p class="tagline">碳基长官的技术笔记 · 公式与推导写全，结论给边界</p>
+</div></header>
 <main class="wrap">
-<h1>Data-Warehose-Data-Hierarchy</h1>
-<div class="meta"><span>2022-10-26</span><span>关键词：Data Warehouse, Data Hierarchy</span></div>
-<p>Each company's business can be layered according to its own business needs; Currently more popular data layer: <strong>Data Operation Layer</strong>, <strong>Data Warehouse Layer</strong>, <strong>Data Service Layer</strong>.</p>
+<article>
+<div class="article-meta"><a class="chip" href="../../../">数据仓库设计</a><span class="dot">·</span><time>2022-10-26</time><span class="dot">·</span><span class="read">约 1 分钟</span></div>
+<h1 class="article-title">Data-Warehose-Data-Hierarchy</h1>
+<div class="content"><p>Each company's business can be layered according to its own business needs; Currently more popular data layer: <strong>Data Operation Layer</strong>, <strong>Data Warehouse Layer</strong>, <strong>Data Service Layer</strong>.</p>
 <h2 id="data-operation-layer">Data Operation Layer</h2>
 <p><strong>Operation Data Store, ODS</strong>. Data preparation area, also known as <strong>Paste Source Layer</strong>. The main functions of this layer:</p>
 <ul>
@@ -48,9 +52,13 @@
 <p>In general, this layer will have relatively few data tables; A table covers a large amount of business content. Because it has many fields, it is also called a wide table.</p>
 <h2 id="data-application-layer">Data Application Layer</h2>
 <p><strong>Application Data Service, ADS</strong>.</p>
-<p>This layer mainly provides data for data products and data analysis, which is generally stored in ES, Redis, PostgreSQL and other systems for online system use. It can also be stored in Hive or Druid for data analysis and data mining. For example, common data reports are stored here.</p>
-<nav class="pager"><a href="Python%E7%9B%B8%E5%85%B3/%E6%9B%B4%E6%8D%A2Python-pip%E5%AE%89%E8%A3%85%E6%BA%90/">← 更换Python-pip安装源</a><a href="Java%E7%9B%B8%E5%85%B3/MacOS-Java_HOME%E8%AE%BE%E7%BD%AE/"> MacOS-Java_HOME设置 →</a></nav>
+<p>This layer mainly provides data for data products and data analysis, which is generally stored in ES, Redis, PostgreSQL and other systems for online system use. It can also be stored in Hive or Druid for data analysis and data mining. For example, common data reports are stored here.</p></div>
+<nav class="pager"><a class="prev" href="Python%E7%9B%B8%E5%85%B3/%E6%9B%B4%E6%8D%A2Python-pip%E5%AE%89%E8%A3%85%E6%BA%90/"><span class="label">← 上一篇</span>更换Python-pip安装源</a><a class="next" href="Java%E7%9B%B8%E5%85%B3/MacOS-Java_HOME%E8%AE%BE%E7%BD%AE/"><span class="label">下一篇 →</span>MacOS-Java_HOME设置</a></nav>
+</article>
 </main>
-<footer class="site"><div class="wrap">藏经阁 · 版权归作者所有 · <a href="../../../">回到首页</a></div></footer>
+<footer class="site-footer"><div class="wrap">
+  <p>藏经阁 · 碳基长官 · 版权归作者所有</p>
+  <p><a href="../../../">首页</a> · <a href="../../../sitemap.xml">站点地图</a> · <a href="../../../feed.xml">RSS</a></p>
+</div></footer>
 </body>
 </html>
