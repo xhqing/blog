@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+<script>(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Scroll-Reverser-for-MacOS | 碳基長官の藏经阁</title>
 <meta name="description" content="用了 M1 MacBook Air 后发现 MacOS 触控板的滚动方向和鼠标的滚动方向是不一致的，使用触控板的时候可以很自然但是借上鼠标使用的时候觉得滚轮方向是相反的，不符合使用习惯，可能是多年使用 Windows 系统的习惯，正好有个软">
@@ -22,6 +23,7 @@
 <header class="site-header"><div class="wrap">
   <a class="brand" href="../../../">碳基長官の藏经阁</a>
   <p class="tagline">量化交易 · 统计检验 · 机器学习</p>
+  <button class="theme-toggle" type="button" aria-label="切换浅色 / 暗色主题"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 14.3A8.7 8.7 0 1 1 9.7 3.4a6.9 6.9 0 0 0 10.9 10.9z"/></svg></button>
 </div></header>
 <main class="wrap">
 <article>
@@ -35,5 +37,21 @@
   <p>碳基長官 · 版权归作者所有</p>
   <p><a href="../../../">首页</a> · <a href="../../../sitemap.xml">站点地图</a> · <a href="../../../feed.xml">RSS</a></p>
 </div></footer>
+<script>
+(function(){
+  var b=document.querySelector(".theme-toggle"),r=document.documentElement;
+  if(!b)return;
+  var mq=window.matchMedia("(prefers-color-scheme: dark)");
+  function cur(){return r.dataset.theme||(mq.matches?"dark":"light");}
+  var SUN=`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.1"/><path d="M12 2.2v2.1M12 19.7v2.1M4.4 4.4l1.5 1.5M18.1 18.1l1.5 1.5M2.2 12h2.1M19.7 12h2.1M4.4 19.6l1.5-1.5M18.1 5.9l1.5-1.5"/></svg>`,MOON=`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 14.3A8.7 8.7 0 1 1 9.7 3.4a6.9 6.9 0 0 0 10.9 10.9z"/></svg>`;
+  function paint(){b.innerHTML=cur()==="dark"?SUN:MOON;}
+  b.addEventListener("click",function(){
+    var n=cur()==="dark"?"light":"dark";r.dataset.theme=n;
+    try{localStorage.setItem("theme",n);}catch(e){}
+    paint();
+  });
+  paint();
+})();
+</script>
 </body>
 </html>
