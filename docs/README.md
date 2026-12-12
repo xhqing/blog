@@ -1,6 +1,6 @@
 # 藏经阁
 
- - **Repo Address**: https://github.com/xhqing/blog/
+ - **Repo Address**: https://github.com/carboncmdr/blog/
  - :books: **Conda相关**
    - [常用Conda命令汇总](post/Conda相关/常用Conda命令汇总.md)
  - :books: **Docker相关**

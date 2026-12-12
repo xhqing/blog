@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+### 变更（账号改名 xhqing → carboncmdr，2026-12-11）
+
+- **为什么改**：用户名 `xhqing` 是拼音缩写，对外没有信息量；`carboncmdr` 与个人 IP「碳基长官」直接对应，也符合 GitHub 以英文为主的定位。
+- **改了什么**：① `build.py` 的 `SITE` 常量换新域名，重新生成 28 篇文章页、首页、`sitemap.xml` / `robots.txt` / `llms.txt` / `feed.xml` 与短链页；② `deploy.py` 的仓库地址，同时**短链页改为只由 `build.py` 写入**——两套生成器写同一个文件会互相覆盖，第一次重跑就把新短链页换回了旧的 hash 路由跳转；③ `README.md` / `README_cn.md` / `AGENTS.md` / `docs/license.md` 的地址与仓库链接，以及 `scripts/sync_articles.py` 的 `SOURCE_REPO`；④ 版权行署名 `xhqing and contributors` 保留不动。
+- **影响**：博客地址从 `xhqing.github.io/blog` 变成 `carboncmdr.github.io/blog`，旧地址 404（GitHub Pages 没有域名级重定向）；`github.com/xhqing/*` 会自动 301 到新地址。本文件历史条目里的旧地址保持原样，不回改历史。
+- **验证**：`python3 build.py` 生成 28 篇；`python3 scripts/validate.py` 与 `python3 deploy.py --check` 均通过；生成物里 `xhqing` 只剩版权署名与历史记录。
+
 ## [1.4.0] - 2026-12-11
 
 ### 新增（站点改成构建时静态生成，2026-12-10）

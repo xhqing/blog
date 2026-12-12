@@ -1,6 +1,6 @@
 # blog（藏经阁）
 
-> 个人博客 · docsify 站点 · https://xhqing.github.io/blog
+> 个人博客 · 构建时静态生成的文档站 · https://carboncmdr.github.io/blog
 
 ## 这是什么
 
@@ -32,7 +32,7 @@
 
 **发布验收必须验交互（2026-12-09 立）**：HTTP 200 与正文存在只证明文件取得回来，不证明链接能点。上线后逐项验：① 侧边栏与首页目录里这一篇点进去能到正文；② 正文里的文献上标 / 目录锚点点了能跳到对应位置（`<a href>` 与目标 `id` 对得上）；③ `python3 deploy.py --check` 与 `python3 scripts/validate.py` 都通过。做法：无头浏览器打开线上地址、读渲染后的 DOM 核对，不看状态码就下结论。文献上标由 `deploy.py` 的 `fix_ref_anchors()` 统一改写成 `<h3 id="ref-N">` + `#ref-N`（docsify 自动生成的标题 id 不可预测，实测会给首位数字补 `_`、把 `&` 变成 `amp`），id 不依赖标题文字。这条由上面的机械检查兜住「链接语法与目标存在」，但「实际能点」只能靠这一步眼见为实。
 
-**对外分享用短链页 `/go/<slug>/`（2026-12-10 立）**：docsify 的文章地址是 hash 路由加中文路径，URL 编码后 210 个字符，贴进聊天窗口又长又难读。文章头部标 `<!-- short: slug -->`（同步稿在 `scripts/sync_articles.py` 的 `SHORT` 表登记），`deploy.py` 就生成 `docs/go/<slug>/index.html` 跳转页：`https://xhqing.github.io/blog/go/<slug>/`，48 个字符。slug 只允许小写字母、数字与连字符，非法或重名直接报错；文章改名或下线时旧页自动清理（只删带生成标记的页）；标了标记却没生成页，`deploy.py --check` 与 CI 都会红。**发帖、写摘要、群里分享一律用短链**，长链接只在必须精确指向某个锚点时用。
+**对外分享用短链页 `/go/<slug>/`（2026-12-10 立）**：docsify 的文章地址是 hash 路由加中文路径，URL 编码后 210 个字符，贴进聊天窗口又长又难读。文章头部标 `<!-- short: slug -->`（同步稿在 `scripts/sync_articles.py` 的 `SHORT` 表登记），`deploy.py` 就生成 `docs/go/<slug>/index.html` 跳转页：`https://carboncmdr.github.io/blog/go/<slug>/`，48 个字符。slug 只允许小写字母、数字与连字符，非法或重名直接报错；文章改名或下线时旧页自动清理（只删带生成标记的页）；标了标记却没生成页，`deploy.py --check` 与 CI 都会红。**发帖、写摘要、群里分享一律用短链**，长链接只在必须精确指向某个锚点时用。
 
 2026-11-11 的旧口径「发布不区分写完没写完」已作废，当日同步过来的 6 篇文章与配图已于 2026-11-13 全部撤下。
 

@@ -121,7 +121,7 @@ def render_sidebar() -> str:
 
 
 def render_readme() -> str:
-    lines = ["# 藏经阁", "", " - **Repo Address**: https://github.com/xhqing/blog/"]
+    lines = ["# 藏经阁", "", " - **Repo Address**: https://github.com/carboncmdr/blog/"]
     return "\n".join(lines + render_entries() + render_fixed_entries()) + "\n"
 
 
@@ -347,8 +347,10 @@ def build(check_only: bool = False) -> int:
             target.write_text(content, encoding="utf-8")
             changed.append(f"docs/{name}")
 
+    # 短链页由 build.py（静态站生成器）负责写入，deploy.py 只检查不生成——
+    # 两套生成器写同一个文件会互相覆盖，把新地址跳回旧的 hash 路由。
     links, _ = short_links()
-    changed.extend(sync_short_pages(links))
+    del links
 
     print(f"构建完成：更新 {len(changed)} 个文件" + (f"（{', '.join(changed)}）" if changed else ""))
 

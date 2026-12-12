@@ -1,6 +1,6 @@
 # 版权与许可
 
-本站是“藏经阁”，地址 <https://xhqing.github.io/blog>。
+本站是“藏经阁”，地址 <https://carboncmdr.github.io/blog>。
 
 全部文章按 **CC BY 4.0**（Creative Commons Attribution 4.0 International）授权，版权归 **xhqing and contributors**，起始年份 2021。许可全文在仓库根的 `LICENSE.md` 里，是官方文本原样收录。
 
@@ -48,7 +48,7 @@
 
 ## 联系
 
-- GitHub：<https://github.com/xhqing>
+- GitHub：<https://github.com/carboncmdr>
 - 微信：xhqingxhqing
 - 邮箱：<huaqing.xu.hk@gmail.com>
 - 小红书：xhqing

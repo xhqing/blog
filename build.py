@@ -33,7 +33,7 @@ from jinja2 import Template
 ROOT = Path(__file__).resolve().parent
 DOCS = ROOT / "docs"
 POSTS = DOCS / "post"
-SITE = "https://xhqing.github.io/blog"       # 站点根（改域名时只改这一行）
+SITE = "https://carboncmdr.github.io/blog"       # 站点根（改域名时只改这一行）
 SITE_PATH = "/blog"                           # 部署子路径，首页旧链接跳转用
 CATEGORY_ORDER = ["复利与交易", "Statistics", "模式识别与机器学习"]  # 首页分类排序，未列的按名称排后面
 SITE_TITLE = "藏经阁"
