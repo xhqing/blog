@@ -70,6 +70,7 @@ LIGHT_VARS = """
   --border:#e8e4dd;--border-strong:#d7d1c8;
   --accent:#1f5fa8;--accent-soft:rgba(31,95,168,.06);
   --code-bg:#f4f2ef;--code-text:#2b2b2b;
+  --glow:rgba(188,140,96,.20);--grain:.022;--mark:.13;--mark-ring:#b08a63;
 """
 
 DARK_VARS = """
@@ -78,6 +79,7 @@ DARK_VARS = """
   --border:#2c2c2c;--border-strong:#3d3d3d;
   --accent:#8ab4e8;--accent-soft:rgba(138,180,232,.10);
   --code-bg:#1b1b1b;--code-text:#e2ded7;
+  --glow:rgba(120,168,230,.20);--grain:.038;--mark:.14;--mark-ring:#7fa8d8;
 """
 
 CSS = """
@@ -222,6 +224,30 @@ article{padding:3rem 0 0}
   .pager{grid-template-columns:1fr}
   .pager .next{text-align:left}
 }
+
+/* ── 视觉层：颗粒底噪 + 顶部光晕 + 碳环水印（纯 CSS，零额外请求） ── */
+body{position:relative}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:var(--grain);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode:multiply;
+}
+:root[data-theme="dark"] body::before,
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body::before{mix-blend-mode:screen}}
+.wrap{position:relative;z-index:1}
+.hero{position:relative;height:0;pointer-events:none}
+.hero .glow{
+  position:absolute;right:-140px;top:-90px;
+  width:720px;height:520px;
+  background:radial-gradient(ellipse at 50% 50%,var(--glow) 0%,transparent 68%);
+  filter:blur(8px);
+}
+.hero .mark{
+  position:absolute;right:-40px;top:6px;width:250px;height:250px;
+  opacity:var(--mark);stroke:var(--mark-ring);fill:none;stroke-width:2.2;stroke-linejoin:round;
+}
+.hero .mark circle{fill:var(--mark-ring);stroke:none}
+@media(max-width:640px){.hero .mark{width:150px;height:150px;right:-40px;top:-10px}.hero .glow{top:-220px;height:420px}}
 """.replace("__LIGHT__", LIGHT_VARS).replace("__DARK__", DARK_VARS)
 
 PAGE_TMPL = Template("""<!DOCTYPE html>
@@ -511,6 +537,9 @@ def build_index(posts: list[Post], check: bool) -> None:
     order = {name: i for i, name in enumerate(CATEGORY_ORDER)}
     cats = sorted(groups, key=lambda c: (order.get(c, 999), c))
     blocks: list[str] = [
+        '<div class="hero" aria-hidden="true"><div class="glow"></div>'
+        '<svg class="mark" viewBox="0 0 64 64"><path d="M32 10 L51 21 L51 43 L32 54 L13 43 L13 21 Z"/>'
+        '<circle cx="32" cy="32" r="5.5"/></svg></div>',
         '<div class="intro">'
         '<p>量化交易、统计检验、机器学习与工程实践。</p>'
         f'<p class="count-line">共 {len(posts)} 篇 · 按分类排列</p>'
